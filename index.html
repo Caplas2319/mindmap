@@ -205,17 +205,31 @@ body.lock #bar,body.lock #bsl,body.lock #tl,body.lock #sw,body.lock #sv{pointer-
 #nll button span{flex:1;min-width:0}#nll button small{opacity:.55;flex:none}
 #nll p{margin:8px;opacity:.6}
 #nld{align-self:flex-end;font:inherit;font-size:16px;padding:6px 18px;color:var(--ink);background:#fffdf3;border:1.5px solid var(--ink);border-radius:8px}
-.sr{background:#fff0a0;margin:2px 0;border-radius:4px}.sx{opacity:.45}.sw{color:#c33;font-size:14px}#fltx small{opacity:.5;font-size:12px}.kp>.lab{background:#ffd9a8}#kpp{position:fixed;left:0;right:0;bottom:calc(56px + env(safe-area-inset-bottom));max-height:36vh;display:flex;flex-direction:column;background:var(--paper);border-top:1.5px solid var(--ink);z-index:30}#kph{display:flex;gap:8px;align-items:center;padding:6px 10px}#kph b{flex:1}#kpi{overflow-y:auto;padding:0 10px 8px}.ki{padding:6px 8px;border-bottom:1px solid #cfc8a8;font-size:15px}.ki.no{opacity:.5}.ki small{opacity:.6}.kc{display:inline-block;margin:4px 6px 0 0;padding:2px 8px;border:1px solid var(--ink);border-radius:10px;background:#ffd9a8;font-size:13px}.kt{font-weight:bold;color:#a50;margin-bottom:4px}</style></head><body>
+.sr{background:#fff0a0;margin:2px 0;border-radius:4px}.sx{opacity:.45}.sw{color:#c33;font-size:14px}#fltx small{opacity:.5;font-size:12px}#omp{font-size:24px}#op{position:fixed;inset:0;background:var(--paper);z-index:35}#op[hidden]{display:none}
+#otl{position:fixed;left:104px;top:calc(8px + env(safe-area-inset-top));display:flex;gap:8px;z-index:2}#otl button{width:40px;height:40px;display:flex;align-items:center;justify-content:center;font:inherit;font-size:26px;line-height:1;padding:0;color:var(--ink);background:#fffdf3;border:1.5px solid var(--ink);border-radius:10px}
+#ott{position:fixed;left:204px;right:12px;top:calc(8px + env(safe-area-inset-top));line-height:40px;font-size:18px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:.7}
+#opv{position:absolute;left:0;right:0;top:calc(56px + env(safe-area-inset-top));bottom:calc(56px + env(safe-area-inset-bottom));overflow:auto;padding:4px 12px 20px;-webkit-user-select:text;user-select:text}
+.op{padding:4px 6px;border-radius:6px;line-height:1.6;white-space:pre-wrap;font-size:var(--ofs,18px)}.op small{opacity:.45;font-size:11px;margin-right:6px;-webkit-user-select:none;user-select:none}.ob{font-weight:bold;margin-top:10px;color:#6a5a1a;font-size:calc(var(--ofs,18px) + 1px)}
+#opb{position:fixed;left:0;right:0;bottom:0;height:calc(56px + env(safe-area-inset-bottom));padding:8px 8px calc(8px + env(safe-area-inset-bottom));display:flex;gap:6px;overflow-x:auto;background:var(--paper);border-top:1px solid #cfc8a8}#opb button{flex:none;padding:0 14px;font:inherit;font-size:16px;color:var(--ink);background:#fffdf3;border:1.5px solid var(--ink);border-radius:8px}#opb button:active{background:#dbe4ff}
+#ost{position:fixed;left:8px;right:8px;bottom:calc(112px + env(safe-area-inset-bottom));font-size:14px;color:#b3261e;background:var(--paper);word-break:break-all;max-height:20vh;overflow:auto}#ost:empty{display:none}
+#opal{position:fixed;left:8px;bottom:calc(64px + env(safe-area-inset-bottom));display:flex;gap:8px;background:var(--paper);padding:6px;border:1.5px solid var(--ink);border-radius:10px}#opal[hidden]{display:none}#opal button,#kdcl button{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--ink);font:inherit;background:#fffdf3;padding:0}
+#kd{position:fixed;inset:0;background:#0006;display:flex;align-items:center;justify-content:center;z-index:47}#kd[hidden]{display:none}#kd>div{background:var(--paper);padding:14px;border-radius:12px;width:min(92vw,520px);display:flex;flex-direction:column;gap:10px;max-height:90vh;overflow:auto}
+#kd button{font:inherit;font-size:16px;padding:6px 14px;color:var(--ink);background:#fffdf3;border:1.5px solid var(--ink);border-radius:8px}#kdt{height:min(40vh,300px);resize:none;font-size:16px;-webkit-user-select:text;user-select:text}#kde{font-size:14px;color:#b3261e;word-break:break-all}#kde:empty{display:none}#kdh{margin:0;font-size:13px;opacity:.7}#kdcl{display:flex;gap:8px}#kdcl[hidden]{display:none}
+#aicf{display:none;margin:0;font-size:14px;opacity:.7}#aiw.cfg #aicf{display:block}#aiw.cfg #ait,#aiw.cfg #aitg,#aiw.cfg #aier,#aiw.cfg #aier+.ar{display:none}
+.sr{background:#fff0a0;margin:2px 0;border-radius:4px}.sx{opacity:.45}.sw{color:#c33;font-size:14px}#fltx small{opacity:.5;font-size:12px}.kt{font-weight:bold;color:#a50;margin-bottom:4px}</style></head><body>
 <div id="stage"><div id="world"></div></div>
-<div id="tl"><button id="menu" aria-label="历史导图"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><button id="new" aria-label="新建导图">＋</button><button id="ai" aria-label="AI 提纲转导图">✨</button></div>
+<div id="tl"><button id="menu" aria-label="历史导图"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><button id="new" aria-label="新建导图">＋</button><button id="omp" aria-label="划重点页">🗺️</button><button id="ai" aria-label="AI 提纲转导图">✨</button></div>
 <button id="bk" hidden>↩ 返回</button>
 <button id="sv" aria-label="保存"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v5h7V3M8 21v-7h8v7"/></svg></button><div id="toast"></div>
+<div id="op" hidden><div id="otl"><button id="otr" aria-label="回导图页">🌲</button><button id="oai" aria-label="AI 设置">✨</button></div><div id="ott"></div><div id="opv"></div><div id="ost"></div><div id="opal" hidden></div><div id="opb"></div></div>
+<input type="file" id="opf" accept=".docx,.txt,text/plain" hidden>
+<div id="kd" hidden><div><h3 style="margin:0">重点</h3><p id="kdh">标记：给对应的节点添加子节点；涂色：给对应的节点上色。</p><textarea id="kdt" placeholder="粘贴老师的重点，每条一行…" spellcheck="false"></textarea><div id="kde"></div><div class="ar"><button id="kdw">word</button><button id="kdm">标记</button><button id="kdp">涂色</button><span style="flex:1"></span><button id="kdc">关闭</button></div><div id="kdcl" hidden></div><input type="file" id="kdf" accept=".docx,.txt,text/plain" hidden></div></div>
 <div class="scrim" id="scrim"></div>
 <div id="drawer"><h2><span>历史导图</span><button id="nf">＋文件夹</button></h2><div id="list"></div><p id="hint">点击切换，长按可重命名或删除</p></div>
 <div class="scrim" id="scrim2"></div>
 <div id="sheet"><div id="stt"></div><button id="mvb">移动到文件夹</button><button id="rn">重命名</button><button id="rm">删除</button></div>
 <div id="mvp" hidden><div><h3>移动到文件夹</h3><div id="mvl"></div><button id="mvc">取消</button></div></div>
-<div id="bar"></div><div id="kpp" hidden><div id="kph"><b id="kpc">重点</b><button id="kpt">高亮：开</button><button id="kpx">×</button></div><div id="kpi"></div></div>
+<div id="bar"></div>
 <div id="sw"><input id="q" type="text" enterkeyhint="search" placeholder="搜索" autocomplete="off"><span id="qc"></span><b id="qx">×</b></div>
 <div id="pal" hidden></div>
 <div id="cfg" hidden><div><h3>自定义工具栏</h3><div id="cl"></div><div class="r"><button id="cfgreset">恢复默认</button><button id="cfgdone">完成</button></div></div></div>
@@ -226,7 +240,7 @@ body.lock #bar,body.lock #bsl,body.lock #tl,body.lock #sw,body.lock #sv{pointer-
 <div class="ar"><button id="aip">选择 API ▾</button><button id="aig">⚙ 设置</button></div>
 <div class="ar"><button id="aipr">提示词：默认 ▾</button></div>
 <div class="ar" id="aitg" style="display:none"><button id="aimp">补充到：选择导图 ▾</button></div>
-<textarea id="ait" placeholder="把提纲粘贴到这里…" spellcheck="false"></textarea><div id="aier"></div>
+<p id="aicf">在这里选择 API、编辑提示词；操作在页面下方的工具栏里。</p><textarea id="ait" placeholder="把提纲粘贴到这里…" spellcheck="false"></textarea><div id="aier"></div>
 <div class="ar"><button id="aipa">粘贴</button><button id="aicl">清空</button><button id="aiwd">word</button><input type="file" id="aiwf" accept=".docx,.txt,text/plain" hidden><span class="sp" id="aic"></span><button id="aisd">发送</button></div>
 </div></div>
 <div id="aipk" hidden><div><h3>选择 API</h3><div id="aipl"></div><div class="ar"><button id="aipm">管理 API…</button><span class="sp"></span><button id="aipc">取消</button></div></div></div>
@@ -268,7 +282,7 @@ body.lock #bar,body.lock #bsl,body.lock #tl,body.lock #sw,body.lock #sv{pointer-
 const $=s=>document.querySelector(s),W=$('#world'),S=$('#stage'),D=$('#dlg'),K='mm2';
 let uid=0;const nid=()=>'n'+Date.now().toString(36)+(uid++);
 const T=(t,...k)=>({id:nid(),t,k,c:false});
-let kpOn=new Set(),kpShow=true,kpTip='',nkMode=false,nkA=null,nlT=null,boxMode=false,MS=new Set(),CB=null,mkSty=null,mkMode=false,cnMode=false,cnA=null,cnP=null,sel=null,mask=false,rev=new Set(),hist=[],redo=[],V={x:10,y:10,k:1},hitSet=new Set(),forced=new Set(),nowId=null,hits=[],hi=-1;
+let pg='t',nkMode=false,nkA=null,nlT=null,boxMode=false,MS=new Set(),CB=null,mkSty=null,mkMode=false,cnMode=false,cnA=null,cnP=null,sel=null,mask=false,rev=new Set(),hist=[],redo=[],V={x:10,y:10,k:1},hitSet=new Set(),forced=new Set(),nowId=null,hits=[],hi=-1;
 const mk=n=>({id:nid(),ts:Date.now(),root:T(n)});
 let DB=null;try{DB=JSON.parse(localStorage.getItem(K))}catch(e){}
 const DBOK=!!(DB&&DB.maps&&DB.maps.length);
@@ -311,7 +325,7 @@ const t7=s=>{const a=[...s];return a.length>7?a.slice(0,7).join('')+'…':s};
 const lkX=new Set();
 function cleanNl(){const ids=new Set(),w=n=>{ids.add(n.id);n.k.forEach(w)};w(root);const c=n=>{if(n.nl){const a=n.nl.filter(i=>ids.has(i));if(a.length!==n.nl.length){if(a.length)n.nl=a;else delete n.nl}}n.k.forEach(c)};c(root)}
 function build(n,rel){
- const e=document.createElement('div');e.className='n'+(n.id===sel?' sel':'')+(rel&&!rel.has(n.id)?' dim':'')+(n.m?' m'+n.m:'')+(hitSet.has(n.id)?' hit':'')+(kpOn.has(n.id)?' kp':'')+(n.id===nowId?' now':'')+(MS.has(n.id)?' ms':'')+(n.id===cnA||n.id===nkA?' cna':'');e.dataset.id=n.id;
+ const e=document.createElement('div');e.className='n'+(n.id===sel?' sel':'')+(rel&&!rel.has(n.id)?' dim':'')+(n.m?' m'+n.m:'')+(hitSet.has(n.id)?' hit':'')+(n.id===nowId?' now':'')+(MS.has(n.id)?' ms':'')+(n.id===cnA||n.id===nkA?' cna':'');e.dataset.id=n.id;
  const l=document.createElement('div'),leaf=!n.k.length,col=n.c&&!forced.has(n.id);
  l.className='lab'+(leaf?' leaf':'')+(mask&&leaf&&!rev.has(n.id)?' hide':'');l.textContent=n.t||' ';
  if(n.note||n.src||(n.imgs&&n.imgs.length)){const t=document.createElement('i');t.className='nt';t.textContent=n.note||(n.imgs&&n.imgs.length)?'✎':n.src.w?'⚠':'¶';l.append(t)}
@@ -341,7 +355,7 @@ function kidEls(a,rel){const ix=new Map(a.map((c,i)=>[c.id,i])),gr=[];
    if(best>0){out.push(grpEl(go(i,best-1),build(a[best],rel)));i=best+1}else{const e=build(a[i],rel);e.classList.add('tk');out.push(e);i++}}return out};
  const out=go(0,a.length-1),edge=(el,first)=>{while(el.classList.contains('grp')){const gm=el.querySelector(':scope>.gr>.gm');el=first?gm.firstElementChild:gm.lastElementChild}return el};
  if(out.length){edge(out[0],true).classList.add('tf');edge(out[out.length-1],false).classList.add('tl')}return out}
-function render(){kpOn=kpCalc();if(sel&&!find(sel))sel=null;normBr(root);cleanNl();W.replaceChildren(build(root,sel?relset():null));const mb=$('[data-a=mask]');if(mb)mb.textContent=mask?'取消遮挡':'遮挡';const bb=$('[data-a=box]');if(bb)bb.textContent=boxMode?'退出框选':'框选';const lb=$('[data-a=link]');if(lb)lb.textContent=cnMode?'退出连接':'连接';const nb=$('[data-a=nlk]');if(nb)nb.textContent=nkMode?'退出链接':'链接';const kb=$('[data-a=mark]');if(kb)kb.textContent=mkMode?'退出上色':'标记';const rb=$('[data-a=brace]');if(rb)rb.textContent=boxMode?'确认括起':'括起';apply();drawLinks();listRender()}
+function render(){if(sel&&!find(sel))sel=null;normBr(root);cleanNl();W.replaceChildren(build(root,sel?relset():null));const mb=$('[data-a=mask]');if(mb)mb.textContent=mask?'取消遮挡':'遮挡';const bb=$('[data-a=box]');if(bb)bb.textContent=boxMode?'退出框选':'框选';const lb=$('[data-a=link]');if(lb)lb.textContent=cnMode?'退出连接':'连接';const nb=$('[data-a=nlk]');if(nb)nb.textContent=nkMode?'退出链接':'链接';const kb=$('[data-a=mark]');if(kb)kb.textContent=mkMode?'退出上色':'标记';const rb=$('[data-a=brace]');if(rb)rb.textContent=boxMode?'确认括起':'括起';apply();drawLinks();listRender()}
 function fit(){const sw=S.clientWidth,sh=S.clientHeight,w=W.offsetWidth,h=W.offsetHeight,k=Math.min(1,sw/w,sh/h);V={k,x:0,y:0};apply()}
 function edit(){const r=find(sel);if(!r)return;const t=$('#dlg textarea');t.value=r.n.t;$('#fmt').style.display='';D.hidden=false;t.focus();t.select()}
 $('#ok').onclick=()=>{const v=$('#dlg textarea').value;D.hidden=true;
@@ -353,7 +367,6 @@ function mv(d){const r=find(sel);if(!r||!r.p)return;const j=r.i+d;if(j<0||j>=r.p
 function undo(){if(!hist.length)return;redo.push(JSON.stringify(root));root=JSON.parse(hist.pop());save();render()}
 function doRedo(){if(!redo.length)return;hist.push(JSON.stringify(root));root=JSON.parse(redo.pop());save();render()}
 const A={
- kp(){kpOpen()},
  child(){const r=find(sel||root.id);mut(()=>{const m=T('新节点');r.n.c=false;r.n.k.push(m);sel=m.id});edit()},
  sib(){const r=find(sel);if(!r||!r.p)return A.child();mut(()=>{const m=T('新节点');r.p.k.splice(r.i+1,0,m);sel=m.id});edit()},
  edit,undo,redo:doRedo,fit,
@@ -436,7 +449,7 @@ S.addEventListener('wheel',e=>{e.preventDefault();if(!$('#fl').hidden)return;
 let rn=null,shId=null,rnf=null,shK='m';
 const drawer=on=>{$('#drawer').classList.toggle('on',on);$('#scrim').classList.toggle('on',on)};
 function listRenderOld(){$('#list').replaceChildren(...DB.maps.map(m=>{const h=document.createElement('b');h.className='hd';h.textContent='≡';const d=document.createElement('div'),s=document.createElement('span'),c=document.createElement('small');d.className='it'+(m===cm?' cur':'');d.dataset.id=m.id;s.textContent=nm(m);c.textContent=(cnt(m.root)+1)+' 节点';d.append(s,c,h);return d}))}
-function switchTo(id,keep){const m=DB.maps.find(x=>x.id===id);if(!m)return;cm=m;DB.cur=id;root=m.root;sel=null;hist=[];redo=[];rev.clear();$('#q').value='';hits=[];hitSet=new Set();forced=new Set();nowId=null;hi=-1;qui();save();render();kpRender();fit();if(!keep)drawer(false)}
+function switchTo(id,keep){const m=DB.maps.find(x=>x.id===id);if(!m)return;cm=m;DB.cur=id;root=m.root;sel=null;hist=[];redo=[];rev.clear();$('#q').value='';hits=[];hitSet=new Set();forced=new Set();nowId=null;hi=-1;qui();save();render();fit();if(!keep)drawer(false)}
 function newMap(){const m=mk('新导图');DB.maps.unshift(m);switchTo(m.id);sel=root.id;render();edit()}
 function delMap(id){const m=DB.maps.find(x=>x.id===id);if(!m||!confirm('删除「'+nm(m)+'」？'))return;
  DB.maps=DB.maps.filter(x=>x!==m);if(!DB.maps.length)DB.maps.push(mk('新导图'));
@@ -493,7 +506,7 @@ document.addEventListener('pointerdown',e=>{if(!PAL.hidden&&!PAL.contains(e.targ
 /* 导出缩进文本 */
 function dl(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click()}
 /* 工具栏自定义 */
-const REG=[['child','子级'],['sib','同级'],['edit','编辑'],['del','删除'],['up','上移'],['down','下移'],['out','升级'],['mark','标记'],['box','框选'],['link','连接'],['nlk','链接','节点链接'],['mlk','导图','链接到导图'],['merge','合并导图','把其他导图并入当前导图'],['ailast','✨','模型补充节点：去色/上色'],['brace','括起'],['unbrace','拆括号'],['copy','复制'],['paste','粘贴'],['keytest','按键测试'],['note','备注'],['undo','撤销'],['redo','重做'],['mask','遮挡'],['fit','适应'],['fsm','A−','字号减小'],['fsp','A+','字号增大'],['gm','层距−','层距减小'],['gp','层距+','层距增大'],['file','换文件'],['export','导出','导出 JSON'],['text','导出文本','导出缩进文本'],['import','导入'],['kp','重点','重点清单：高亮与跳转'],['cfg','自定义']].map(x=>({a:x[0],l:x[1],n:x[2]||x[1]}));
+const REG=[['child','子级'],['sib','同级'],['edit','编辑'],['del','删除'],['up','上移'],['down','下移'],['out','升级'],['mark','标记'],['box','框选'],['link','连接'],['nlk','链接','节点链接'],['mlk','导图','链接到导图'],['merge','合并导图','把其他导图并入当前导图'],['ailast','✨','模型补充节点：去色/上色'],['brace','括起'],['unbrace','拆括号'],['copy','复制'],['paste','粘贴'],['keytest','按键测试'],['note','备注'],['undo','撤销'],['redo','重做'],['mask','遮挡'],['fit','适应'],['fsm','A−','字号减小'],['fsp','A+','字号增大'],['gm','层距−','层距减小'],['gp','层距+','层距增大'],['file','换文件'],['export','导出','导出 JSON'],['text','导出文本','导出缩进文本'],['import','导入'],['cfg','自定义']].map(x=>({a:x[0],l:x[1],n:x[2]||x[1]}));
 let BC=[];try{BC=JSON.parse(localStorage.getItem('mmbar'))||[]}catch(e){}
 function normBC(){const seen=new Set();BC=BC.filter(x=>REG.some(r=>r.a===x.a)&&!seen.has(x.a)&&seen.add(x.a));REG.forEach(r=>{if(!seen.has(r.a)){const it={a:r.a,s:1},ci=BC.findIndex(x=>x.a==='cfg');ci>=0?BC.splice(ci,0,it):BC.push(it)}});BC.forEach(x=>{if(x.a==='cfg')x.s=1})}
 function buildBar(){$('#bar').replaceChildren(...BC.filter(x=>x.s).map(x=>{const r=REG.find(r=>r.a===x.a),b=document.createElement('button');b.dataset.a=x.a;b.textContent=x.a==='mask'&&mask?'取消遮挡':x.a==='box'&&boxMode?'退出框选':x.a==='link'&&cnMode?'退出连接':x.a==='brace'&&boxMode?'确认括起':r.l;return b}))}
@@ -854,8 +867,8 @@ const aiT=$('#ait');let aiCh=null,aiPos=0,AIB=0;
 /* 两个模式：新建导图 / 补充到已有导图 */
 let aiTgt=null;
 const aiTgtM=()=>DB.maps.find(x=>x.id===aiTgt)||null;
-function aiTgtHead(){const m=aiTgtM();$('#aimp').textContent=(aiMode==='k'?'映射到：':'补充到：')+(m?nm(m):'选择导图')+' ▾'}
-function aiSetMode(m){aiMode=m;$('#aitn').classList.toggle('on',m==='n');$('#aits').classList.toggle('on',m==='s');$('#aitp').classList.toggle('on',m==='p');$('#aitk').classList.toggle('on',m==='k');$('#aitg').style.display=m==='s'||m==='k'?'':'none';aiT.placeholder=m==='s'?'把要补充的提纲粘贴到这里…':m==='k'?'导入或粘贴老师的重点（每条一行）…':m==='p'?'导入 Word，或粘贴提纲（每个段落一行）…':'把提纲粘贴到这里…';$('#aier').textContent='';aiHead();aiTgtHead()}
+function aiTgtHead(){const m=aiTgtM();$('#aimp').textContent='补充到：'+(m?nm(m):'选择导图')+' ▾'}
+function aiSetMode(m){aiMode=m;$('#aitn').classList.toggle('on',m==='n');$('#aits').classList.toggle('on',m==='s');$('#aitp').classList.toggle('on',m==='p');$('#aitk').classList.toggle('on',m==='k');{const tp=pg==='t';['#aitn','#aits'].forEach(x=>$(x).style.display=tp?'':'none');['#aitp','#aitk'].forEach(x=>$(x).style.display=tp?'none':'')}$('#aitg').style.display=m==='s'?'':'none';aiT.placeholder=m==='s'?'把要补充的提纲粘贴到这里…':m==='p'?'导入 Word，或粘贴提纲（每个段落一行）…':'把提纲粘贴到这里…';$('#aier').textContent='';aiHead();aiTgtHead()}
 $('#aitn').onclick=()=>aiSetMode('n');$('#aits').onclick=()=>aiSetMode('s');$('#aitp').onclick=()=>aiSetMode('p');$('#aitk').onclick=()=>aiSetMode('k');
 let aiFc=new Set();
 function aiPickRender(){const box=$('#aiml');box.replaceChildren();const fo=id=>{const f=(DB.folders||[]).find(x=>x.id===id);return f?f.name:''};
@@ -898,7 +911,7 @@ function aiApply(out,ids,tid,cut,q){
  if(q)return Object.assign(res,{ok:1});
  $('#aiw').hidden=true;
  aiSnack('已补充：新增 '+res.nd+' 个节点，补充 '+res.nn+' 条备注'+(res.bad?'；'+res.bad+' 条无法应用':'')+(cut?'（输出被截断，可能不完整）':''),tid,hist.length)}
-$('#ai').onclick=()=>{aiTgt=DB.cur;aiSetMode(aiMode);$('#aiw').hidden=false};
+$('#ai').onclick=aiOpen;$('#oai').onclick=aiOpen;
 $('#aix').onclick=()=>{if(aiAb)aiAb.abort();$('#aiw').hidden=true};
 aiT.oninput=()=>{$('#aic').textContent=(aiT.value.length?aiT.value.length+' 字':'')+(aiCh?' · 已分 '+aiCh.length+' 段':'')};
 $('#aicl').onclick=()=>{aiCh=null;aiT.value='';aiT.oninput();aiT.focus()};
@@ -926,7 +939,7 @@ $('#aisd').onclick=async()=>{
  const text=aiT.value.trim(),a=aiCur(),er=$('#aier'),ic=$('#aic'),bt=$('#aisd');er.textContent='';
  if(!text){toast('先粘贴提纲');return}if(!a){toast('请先选择或添加 API');return}
  if(/[^\x20-\x7e]/.test(a.key)){er.textContent='密钥里有非英文字符，请到设置里检查';return}
- if(aiMode==='s'&&!aiTgtM()){toast('请先选择要补充的导图');return}if(aiMode==='p')return posRun(a,text);if(aiMode==='k')return kpRun(a,text);
+ if(aiMode==='s'&&!aiTgtM()){toast('请先选择要补充的导图');return}
  const parts=aiMode==='s'&&aiCh&&aiCh.length>1?aiCh:[text],N=parts.length,tid=aiTgt;let i=N>1?Math.min(aiPos,N-1):0;
  const ab=aiAb=new AbortController();let sec=0,why='',pf='',tmo=0,done=0,cut=false;const tot={nn:0,nd:0,bad:0};AIB=0;
  const sm=()=>'已补充：新增 '+tot.nd+' 个节点，补充 '+tot.nn+' 条备注'+(tot.bad?'；'+tot.bad+' 条无法应用':'')+(cut?'（输出被截断，可能不完整）':'');
@@ -977,47 +990,77 @@ function posBuild(out,P,mid){out=String(out).replace(/<think>[\s\S]*?<\/think>/g
  const rt=T(PDN||P[0].slice(0,20)),st=[{lv:0,n:rt}];
  ns.forEach(x=>{while(st[st.length-1].lv>=x.lv)st.pop();const n=T(x.t);n.src={d:mid,s:x.s,e:x.e,h:x.h,m:x.m};if(x.w)n.src.w=x.w;st[st.length-1].n.k.push(n);st.push({lv:x.lv,n})});
  return{root:rt,n:ns.length,bad:ns.filter(x=>x.w).length}}
-async function posRun(a,text){
- const P=text.split('\n').map(x=>x.trim()).filter(Boolean),N=P.length,er=$('#aier'),ic=$('#aic'),bt=$('#aisd');er.textContent='';
- if(N<2){toast('提纲太短');return}
- const ab=aiAb=new AbortController();let sec=0;bt.textContent='取消';const tk=setInterval(()=>{ic.textContent='生成中… '+(++sec)+'s'},1000),tmo=setTimeout(()=>ab.abort(),300000);
- try{const{out,ct}=await aiCall(a,aiSys(),P.map((x,i)=>'[P'+(i+1)+'] '+x).join('\n'),ab),mid=nid(),r=posBuild(out,P,mid);
+const OL=['','#fde0e0','#ffe8c7','#dcf2e0','#eadcf7','#ffe94d'];let opPen=null,opFs=+localStorage.getItem('mmofs')||18;
+const opMsg=t=>{$('#ost').textContent=t||''};
+function aiOpen(){const t=pg==='t';if(t&&(aiMode==='p'||aiMode==='k'))aiMode='n';if(!t&&aiMode!=='p'&&aiMode!=='k')aiMode='p';$('#aiw').classList.toggle('cfg',!t);aiTgt=DB.cur;aiSetMode(aiMode);$('#aiw').hidden=false}
+function opShow(on){pg=on?'m':'t';$('#op').hidden=!on;if(on){sel=null;opRender()}}
+$('#omp').onclick=()=>opShow(true);$('#otr').onclick=()=>opShow(false);
+function opRender(){const v=$('#opv'),d=cm.doc;$('#ott').textContent=nm(cm);v.style.setProperty('--ofs',opFs+'px');
+ if(!d||!d.p||!d.p.length){v.innerHTML='<p style="opacity:.6;padding:12px">点下方「导入」导入 Word 提纲（会新建一张导图）。</p>';return}
+ const st={},pc={},w=(n,dp)=>n.k.forEach(c=>{if(c.src&&c.src.d===cm.id){(st[c.src.s]=st[c.src.s]||[]).push({lv:dp,t:ttl1(c),w:c.src.w});if(c.m)for(let i=c.src.s;i<=c.src.e;i++)pc[i]=c.m}w(c,dp+1)});w(root,1);
+ const man=d.c||{},f=document.createDocumentFragment();
+ d.p.forEach((x,i)=>{const k=i+1;(st[k]||[]).forEach(b=>{const e=aiEl('div','ob',b.t+(b.w?' ⚠':''));e.style.marginLeft=(b.lv-1)*14+'px';f.append(e)});
+  const e=aiEl('div','op');e.dataset.i=k;e.append(aiEl('small','','P'+k),x);const c=man[k]||pc[k];if(c)e.style.background=OL[c];f.append(e)});
+ const y=v.scrollTop;v.replaceChildren(f);v.scrollTop=y}
+const readLines=async f=>/\.docx$/i.test(f.name)?await docxBlocks(f,true):(await readTxt(f)).replace(/\r/g,'').split('\n').filter(x=>x.trim());
+function opPal(){const p=$('#opal');p.replaceChildren(...[1,2,3,4,5,0].map(i=>{const b=aiEl('button','',i?'':'×');if(i)b.style.background=MC[i];b.dataset.c=i;if(i===opPen)b.style.outline='3px solid var(--ink)';return b}));p.hidden=opPen===null}
+$('#opal').onclick=e=>{const c=e.target.dataset.c;if(c==null)return;opPen=+c;opPal()};
+$('#opv').onclick=e=>{if(opPen===null)return;const p=e.target.closest('.op'),d=cm.doc;if(!p||!d)return;const i=+p.dataset.i;d.c=d.c||{};if(opPen===0||d.c[i]===opPen)delete d.c[i];else d.c[i]=opPen;save();opRender()};
+const OA={imp(){$('#opf').click()},loc:posGo,kp(){$('#kde').textContent='';$('#kdcl').hidden=true;$('#kd').hidden=false},
+ pen(){opPen=opPen===null?1:null;opPal();$('[data-o=pen]').textContent=opPen===null?'上色':'退出上色'},
+ fm(){opFs=Math.max(12,opFs-1);try{localStorage.setItem('mmofs',opFs)}catch(e){}opRender()},fp(){opFs=Math.min(32,opFs+1);try{localStorage.setItem('mmofs',opFs)}catch(e){}opRender()}};
+$('#opb').replaceChildren(...[['imp','导入'],['loc','定位'],['kp','重点'],['pen','上色'],['fm','A−'],['fp','A+']].map(([a,l])=>{const b=aiEl('button','',l);b.dataset.o=a;return b}));
+$('#opb').onclick=e=>{const a=e.target.dataset.o;if(a&&OA[a])OA[a]()};
+$('#opf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;opMsg('');
+ try{const bl=await readLines(f);if(!bl.length){opMsg('文件里没有读到文字');return}
+  DB.maps.unshift({id:nid(),ts:Date.now(),root:T(f.name.replace(/\.[^.]+$/,'')),doc:{p:bl}});switchTo(DB.maps[0].id,true);opRender();toast('已导入 '+bl.length+' 段，已新建导图；点「定位」')}
+ catch(err){opMsg('读取失败：'+err.message+(/\.doc$/i.test(f.name)?'（不支持旧版 .doc，请另存为 .docx）':''))}};
+async function posGo(){const a=aiCur(),b=$('[data-o=loc]');
+ if(aiAb){aiAb.abort();return}
+ if(!cm.doc||!cm.doc.p.length){opMsg('先导入 Word');return}
+ if(!a){opMsg('请先在 ✨ 里选择或添加 API');return}
+ if(/[^\x20-\x7e]/.test(a.key)){opMsg('密钥里有非英文字符，请到 ✨ 设置里检查');return}
+ if(root.k.length&&!confirm('重新定位会替换这张导图现有的节点，继续？'))return;
+ opMsg('');aiMode='p';const P=cm.doc.p,mid=cm.id,ab=aiAb=new AbortController();let sec=0;b.textContent='取消';
+ const tk=setInterval(()=>{b.textContent='取消 '+(++sec)+'s'},1000),tmo=setTimeout(()=>ab.abort(),300000);
+ try{const{out,ct}=await aiCall(a,aiSys(),P.map((x,i)=>'[P'+(i+1)+'] '+x).join('\n'),ab),r=posBuild(out,P,mid);
   if(!r)throw new Error('没有从返回内容里解析出节点。返回内容开头：'+String(out).slice(0,120));
-  DB.maps.unshift({id:mid,ts:Date.now(),root:r.root,doc:{p:P}});switchTo(mid);$('#aiw').hidden=true;
-  toast('已生成：'+r.n+' 个节点'+(r.bad?'，'+r.bad+' 个标了 ⚠ 请看一眼':'')+(ct?'（输出被截断，后面可能缺失）':''))}
- catch(e){er.textContent=e.name==='AbortError'?'已取消或超时（5 分钟）':e instanceof TypeError?'请求失败：地址有误、网络不通，或该服务商不允许浏览器直接访问（跨域 CORS）':'失败：'+e.message}
- finally{clearTimeout(tmo);clearInterval(tk);aiAb=null;bt.textContent='发送';aiT.oninput()}}
-function srcHtml(n){const tip=kpTip;kpTip='';const s=n.src;if(!s)return'';const m=DB.maps.find(x=>x.id===s.d),p=m&&m.doc&&m.doc.p;if(!p)return'';
- const row=(i,c)=>'<div class="'+c+'"><small>P'+i+'</small> '+ntEsc(p[i-1])+'</div>';let o=tip?'<div class="kt">重点：'+ntEsc(tip)+'</div>':'';
- if(s.w)o+='<div class="sw">'+(s.w===2?'⚠ 开头对不上，起点可能不准':'⚠ 终点与模型所说不一致')+'</div>';
- if(s.s>1)o+=row(s.s-1,'sx');for(let i=s.s;i<=s.e&&i<=p.length;i++)o+=row(i,'sr');if(s.e<p.length)o+=row(s.e+1,'sx');return o}
-/* v4.2：重点映射——重点清单 → 模型对应节点 → 高亮 / 清单跳转 */
-function kpCalc(){const s=new Set();if(kpShow&&cm&&cm.kp)cm.kp.items.forEach(x=>x.ids.forEach(i=>s.add(i)));return s}
-function kpOpen(){if(!cm.kp){toast('这张导图还没有重点：到 ✨ AI 的「重点映射」里生成');return}kpRender();$('#kpp').hidden=false}
-function kpRender(){const box=$('#kpi'),it=cm.kp&&cm.kp.items;if(!it){$('#kpp').hidden=true;box.replaceChildren();return}
- let ok=0;box.replaceChildren(...it.map((x,i)=>{x.ids=x.ids.filter(id=>find(id));if(x.ids.length)ok++;
-  const d=aiEl('div','ki'+(x.ids.length?'':' no'),null);d.dataset.i=i;d.append((i+1)+'. '+x.t);
-  if(!x.ids.length)d.append(aiEl('small','','　（未命中）'));
-  else if(x.ids.length>1){const w=aiEl('div','');x.ids.forEach(id=>{const c=aiEl('span','kc',ttl1(find(id).n));c.dataset.id=id;w.append(c)});d.append(w)}
-  return d}));
- $('#kpc').textContent='重点 命中 '+ok+'/'+it.length;$('#kpt').textContent='高亮：'+(kpShow?'开':'关')}
-function kpGo(id,t){if(!find(id)){toast('节点已不存在');return}kpTip=t||'';focusNode(id);openFloat(id)}
-$('#kpi').onclick=e=>{const d=e.target.closest('.ki');if(!d||!cm.kp)return;const x=cm.kp.items[+d.dataset.i],c=e.target.closest('.kc');if(c)kpGo(c.dataset.id,x.t);else if(x.ids.length)kpGo(x.ids[0],x.t)};
-$('#kpt').onclick=()=>{kpShow=!kpShow;render();kpRender()};
-$('#kpx').onclick=()=>{$('#kpp').hidden=true};
-async function kpRun(a,text){const m=aiTgtM(),er=$('#aier'),ic=$('#aic'),bt=$('#aisd');er.textContent='';
- if(!m){toast('请先选择要映射的导图');return}
- const K=text.split('\n').map(x=>x.trim()).filter(Boolean);if(!K.length){toast('先导入重点');return}
+  if(cm.id!==mid)throw new Error('导图已切换，结果未应用');
+  mut(()=>{root.k=r.root.k;root.c=false});opRender();
+  toast('已定位：'+r.n+' 个节点'+(r.bad?'，'+r.bad+' 个标了 ⚠':'')+(ct?'（输出被截断，后面可能缺失）':''))}
+ catch(e){opMsg(e.name==='AbortError'?'已取消或超时（5 分钟）':e instanceof TypeError?'请求失败：地址有误、网络不通，或该服务商不允许浏览器直接访问（跨域 CORS）':'失败：'+e.message)}
+ finally{clearTimeout(tmo);clearInterval(tk);aiAb=null;b.textContent='定位'}}
+/* 重点：粘贴 → 模型对应节点 → 标记（子节点）/ 涂色 */
+$('#kdt').addEventListener('keydown',e=>e.stopPropagation());
+$('#kdc').onclick=()=>{if(aiAb)aiAb.abort();$('#kd').hidden=true};
+$('#kdw').onclick=()=>$('#kdf').click();
+$('#kdf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{$('#kdt').value=(await readLines(f)).join('\n')}catch(err){$('#kde').textContent='读取失败：'+err.message}};
+$('#kdcl').replaceChildren(...[1,2,3,4,5].map(i=>{const b=aiEl('button','');b.style.background=MC[i];b.title=MN[i-1]||'';b.onclick=()=>kpGo2('paint',i);return b}));
+$('#kdm').onclick=()=>{$('#kdcl').hidden=true;kpGo2('mark')};
+$('#kdp').onclick=()=>{$('#kdcl').hidden=!$('#kdcl').hidden};
+async function kpGo2(mode,col){const a=aiCur(),er=$('#kde'),K=$('#kdt').value.split('\n').map(x=>x.trim()).filter(Boolean);er.textContent='';
+ if(aiAb)return;
+ if(!K.length){er.textContent='先粘贴重点';return}if(!a){er.textContent='请先在 ✨ 里选择或添加 API';return}
+ if(/[^\x20-\x7e]/.test(a.key)){er.textContent='密钥里有非英文字符，请到 ✨ 设置里检查';return}
  const ids=[null],o=[],w=(n,p)=>n.k.forEach(c=>{const q=p.concat((c.t||'').replace(/\s*\n\s*/g,' ').trim()||'（空）');ids.push(c.id);o.push('[#'+(ids.length-1)+'] '+q.join(' > ')+(c.src&&c.src.m?' — '+c.src.m:''));w(c,q)});
- w(cm.id===m.id?root:m.root,[]);if(!o.length){toast('这张导图还没有节点');return}
- const ab=aiAb=new AbortController();let sec=0;bt.textContent='取消';const tk=setInterval(()=>{ic.textContent='生成中… '+(++sec)+'s'},1000),tmo=setTimeout(()=>ab.abort(),300000);
+ w(root,[]);if(!o.length){er.textContent='这张导图还没有节点：先「定位」';return}
+ aiMode='k';const ab=aiAb=new AbortController(),bs=[$('#kdm'),$('#kdp')];bs.forEach(b=>b.disabled=true);er.textContent='生成中…';
+ const tmo=setTimeout(()=>ab.abort(),300000),mid=cm.id;
  try{const{out,ct}=await aiCall(a,aiSys(),'【导图节点】\n'+o.join('\n')+'\n\n【老师的重点】\n'+K.map((x,i)=>'[K'+(i+1)+'] '+x).join('\n'),ab),res=K.map(()=>[]);
   for(const ln of String(out).replace(/<think>[\s\S]*?<\/think>/gi,'').split('\n')){const c=ln.split('|');if(c.length<2)continue;const k=+(c[0].match(/\d+/)||[0])[0];if(k<1||k>K.length)continue;(c[1].match(/\d+/g)||[]).forEach(x=>{const id=ids[+x];if(id&&!res[k-1].includes(id))res[k-1].push(id)})}
   if(!res.some(r=>r.length)&&!/K\d/.test(out))throw new Error('没有从返回内容里解析出结果。返回内容开头：'+String(out).slice(0,120));
-  if(cm.id!==m.id)switchTo(m.id,true);cm.kp={items:K.map((t,i)=>({t,ids:res[i]}))};kpShow=true;save();render();kpRender();$('#kpp').hidden=false;$('#aiw').hidden=true;
-  toast('已映射：'+res.filter(r=>r.length).length+'/'+K.length+' 条命中'+(ct?'（输出被截断，后面可能缺失）':''))}
+  if(cm.id!==mid)throw new Error('导图已切换，结果未应用');
+  let cnt=0;mut(()=>{res.forEach((r,i)=>r.forEach(id=>{const f=find(id);if(!f)return;const n=f.n;
+   if(mode==='paint'){n.m=col;cnt++}
+   else if(!n.k.some(c=>c.t===K[i])){const c=T(K[i]);if(n.src){c.src={...n.src,m:''};delete c.src.w}n.c=false;n.k.push(c);cnt++}}))});
+  opRender();$('#kd').hidden=true;
+  toast((mode==='paint'?'已涂色 ':'已标记 ')+res.filter(r=>r.length).length+'/'+K.length+' 条重点（'+(mode==='paint'?'涂了 '+cnt+' 个节点':'新增 '+cnt+' 个子节点')+'）'+(ct?'；输出被截断，后面可能缺失':''))}
  catch(e){er.textContent=e.name==='AbortError'?'已取消或超时（5 分钟）':e instanceof TypeError?'请求失败：地址有误、网络不通，或该服务商不允许浏览器直接访问（跨域 CORS）':'失败：'+e.message}
- finally{clearTimeout(tmo);clearInterval(tk);aiAb=null;bt.textContent='发送';aiT.oninput()}}
+ finally{clearTimeout(tmo);aiAb=null;bs.forEach(b=>b.disabled=false)}}
+function srcHtml(n){const s=n.src;if(!s)return'';const m=DB.maps.find(x=>x.id===s.d),p=m&&m.doc&&m.doc.p;if(!p)return'';
+ const row=(i,c)=>'<div class="'+c+'"><small>P'+i+'</small> '+ntEsc(p[i-1])+'</div>';let o='';
+ if(s.w)o+='<div class="sw">'+(s.w===2?'⚠ 开头对不上，起点可能不准':'⚠ 终点与模型所说不一致')+'</div>';
+ if(s.s>1)o+=row(s.s-1,'sx');for(let i=s.s;i<=s.e&&i<=p.length;i++)o+=row(i,'sr');if(s.e<p.length)o+=row(s.e+1,'sx');return o}
 async function zipGet(buf,name){const v=new DataView(buf),u=new Uint8Array(buf);let e=buf.byteLength-22;for(;e>=0&&v.getUint32(e,true)!==0x06054b50;e--);if(e<0)throw new Error('不是有效的 docx');
  let p=v.getUint32(e+16,true);const n=v.getUint16(e+10,true);
  for(let k=0;k<n;k++){if(v.getUint32(p,true)!==0x02014b50)break;const m=v.getUint16(p+10,true),cs=v.getUint32(p+20,true),fl=v.getUint16(p+28,true),xl=v.getUint16(p+30,true),cl=v.getUint16(p+32,true),off=v.getUint32(p+42,true),nm=new TextDecoder().decode(u.subarray(p+46,p+46+fl));
@@ -1038,13 +1081,13 @@ async function docxBlocks(f,raw){const buf=await f.arrayBuffer(),dx=await zipGet
    let s=[...c.getElementsByTagName('w:p')].map(tx).filter(Boolean).join(' ').replace(/\|/g,'/');
    if(vm&&vm.getAttribute('w:val')!=='restart'&&!s&&rows.length)s=rows[rows.length-1][row.length]||'';
    for(let k=0;k<sp;k++)row.push(s)}rows.push(row)}
-  if(!rows.length)return'';const W=Math.max(...rows.map(r=>r.length)),ln=r=>'| '+Array.from({length:W},(_,i)=>r[i]||'').join(' | ')+' |';
+  if(!rows.length)return'';if(raw)return rows.map(r=>r.filter((c,i)=>i===0||c!==r[i-1]).join(' | ')).filter(x=>x.replace(/[\s|]/g,'')).join('\n');const W=Math.max(...rows.map(r=>r.length)),ln=r=>'| '+Array.from({length:W},(_,i)=>r[i]||'').join(' | ')+' |';
   return[ln(rows[0]),'|'+' --- |'.repeat(W),...rows.slice(1).map(ln)].join('\n')};
- const bl=[];for(const n of body.childNodes){const t=n.nodeName,s=t==='w:p'?para(n):t==='w:tbl'?(raw?tbl(n).replace(/\n/g,' ／ '):tbl(n)):'';if(s)bl.push(s)}return bl}
+ const bl=[];for(const n of body.childNodes){const t=n.nodeName,s=t==='w:p'?para(n):t==='w:tbl'?tbl(n):'';if(s){if(raw)bl.push(...s.split('\n'));else bl.push(s)}}return bl}
 async function readTxt(f){const b=await f.arrayBuffer();try{return new TextDecoder('utf-8',{fatal:true}).decode(b)}catch(e){return new TextDecoder('gbk').decode(b)}}
 $('#aiwd').onclick=()=>$('#aiwf').click();
 $('#aiwf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;PDN=f.name.replace(/\.[^.]+$/,'');$('#aier').textContent='';
- try{const bl=/\.docx$/i.test(f.name)?await docxBlocks(f,aiMode==='p'||aiMode==='k'):(await readTxt(f)).replace(/\r/g,'').split('\n').filter(x=>x.trim());
+ try{const bl=/\.docx$/i.test(f.name)?await docxBlocks(f,aiMode==='p'):(await readTxt(f)).replace(/\r/g,'').split('\n').filter(x=>x.trim());
   if(!bl.length){toast('文件里没有读到文字');return}
   if(aiMode==='s')spOpen(bl);else{aiT.value=bl.join('\n');aiCh=null;aiT.oninput();toast('已导入：'+f.name)}}
  catch(err){$('#aier').textContent='读取失败：'+err.message+(/\.doc$/i.test(f.name)?'（不支持旧版 .doc，请另存为 .docx）':'')}};
