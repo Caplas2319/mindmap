@@ -236,6 +236,23 @@ body.lock #fs{pointer-events:none;opacity:.5}
 .op.qh{outline:2px solid #e08a00;outline-offset:-2px}.op.qc{outline:3px solid #d33;outline-offset:-3px}
 #pvw .dot{cursor:pointer;padding:0 5px}
 #pvw .m1>.lab{background:#fde0e0;box-shadow:inset 4px 0 0 #d33}#pvw .m2>.lab{background:#ffe8c7;box-shadow:inset 4px 0 0 #e08a00}#pvw .m3>.lab{background:#dcf2e0;box-shadow:inset 4px 0 0 #2e9e4f}#pvw .m4>.lab{background:#eadcf7;box-shadow:inset 4px 0 0 #7a3fb5}#pvw .m5>.lab{background:#ffe94d;box-shadow:inset 4px 0 0 #f2c200}
+
+.tb{display:block;overflow-x:auto;max-width:100%;border-collapse:collapse;margin:4px 0}
+.tb td{border:1px solid #0004;padding:4px 8px;vertical-align:top;white-space:pre-wrap;font-size:var(--ofs,18px);line-height:1.6}
+.tb td.tl{width:1%;white-space:nowrap;border:none;padding:4px 2px 4px 0}
+.tsep{display:none}
+.op .ot{outline:1px dashed #0006;outline-offset:2px;border-radius:3px}.op .ot:focus{outline:2px solid var(--ink);background:#fff}
+
+#aikp,#aiqp{display:none;flex-direction:column;gap:10px}
+#aiw[data-m=k] #aikp,#aiw[data-m=q] #aiqp{display:flex}
+#aiw.cfg:not([data-m=p]) #aicf{display:none}
+#kdsw button{flex:1;padding:6px 8px}#kdsw button.on{background:var(--ink);color:var(--paper)}
+#kdinp{display:flex;flex-direction:column;gap:10px}#kdinp[hidden]{display:none}
+.ku button{padding:2px 10px;font-size:14px}.ku b{font-weight:normal;opacity:.6}
+#aqs{font-size:15px;max-height:22vh;overflow:auto;border-left:3px solid var(--ink);padding:2px 8px;white-space:pre-wrap;opacity:.85;-webkit-user-select:text;user-select:text}
+#aqt{height:90px;resize:none;font-size:16px}
+#aqe{font-size:14px;color:#b3261e;word-break:break-all}#aqe:empty{display:none}
+#aqa{white-space:pre-wrap;font-size:16px;line-height:1.6;max-height:36vh;overflow:auto;border:1px solid #0003;border-radius:8px;padding:8px;-webkit-user-select:text;user-select:text}#aqa[hidden]{display:none}
 </style></head><body>
 <div id="stage"><div id="world"></div></div>
 <div id="tl"><button id="menu" aria-label="历史导图"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><button id="new" aria-label="新建导图">＋</button><button id="ai" aria-label="AI 提纲转导图">✨</button><button id="omp" aria-label="提纲页">🌲</button></div>
@@ -248,7 +265,6 @@ body.lock #fs{pointer-events:none;opacity:.5}
 <div id="nd" hidden><div><h3 style="margin:0">新建提纲</h3><input id="ndn" placeholder="名称"><textarea id="ndt" placeholder="粘贴提纲，每个段落一行…" spellcheck="false"></textarea><div id="nde"></div><div class="ar"><button id="ndw">word</button><span style="flex:1"></span><button id="ndc">取消</button><button id="ndo">创建</button></div><input type="file" id="ndf" accept=".docx,.txt,text/plain" hidden></div></div>
 <div id="pv" hidden><div><div class="ar"><b id="pvt" style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></b><button id="pvm">−</button><button id="pvf">适应</button><button id="pvp">＋</button><button id="pve">到导图页编辑</button><button id="pvx">关闭</button></div><div id="pvb"><div id="pvz"><div id="pvw"></div></div></div></div></div>
 <div id="kpk" hidden><div><div class="ar"><b id="kpt"></b><button id="kpx">取消</button></div><input id="kps" placeholder="搜索节点，多个词用空格分开" spellcheck="false" autocomplete="off"><div id="kpl"></div></div></div>
-<div id="kd" hidden><div><h3 style="margin:0">重点</h3><p id="kdh">标记：给对应的节点添加子节点；涂色：给对应的节点上色。</p><textarea id="kdt" placeholder="粘贴老师的重点，每条一行…" spellcheck="false"></textarea><div id="kde"></div><div id="kdu" hidden><div id="kduh"></div><div id="kdul"></div></div><div class="ar"><button id="kdw">word</button><button id="kdm">标记</button><button id="kdp">涂色</button><span style="flex:1"></span><button id="kdc">关闭</button></div><div id="kdcl" hidden></div><input type="file" id="kdf" accept=".docx,.txt,text/plain" hidden></div></div>
 <div class="scrim" id="scrim"></div>
 <div id="drawer"><h2><span>历史导图</span><button id="nf">＋文件夹</button></h2><div id="list"></div><p id="hint">点击切换，长按可重命名或删除</p></div>
 <div class="scrim" id="scrim2"></div>
@@ -261,12 +277,16 @@ body.lock #fs{pointer-events:none;opacity:.5}
 <div id="dlg" hidden><div><textarea></textarea><div class="r" id="bt"><div id="fmt"><button id="fsup">上标</button><button id="fsub">下标</button><button id="fnor">还原</button></div><div class="rr"><button id="no">取消</button><button id="ok">确定</button></div></div></div></div>
 <div id="aiw" hidden><div>
 <div class="ah"><h3>✨ AI 导图</h3><button id="aix" aria-label="关闭">×</button></div>
-<div class="ar" id="aitab"><button id="aitn" class="on">新建导图</button><button id="aits">补充到已有导图</button><button id="aitp">提纲定位</button><button id="aitk">重点映射</button></div>
+<div class="ar" id="aitab"><button id="aitn" class="on">新建导图</button><button id="aits">补充到已有导图</button><button id="aitp">提纲定位</button><button id="aitk">重点映射</button><button id="aitq">询问</button></div>
 <div class="ar"><button id="aip">选择 API ▾</button><button id="aig">⚙ 设置</button></div>
 <div class="ar"><button id="aipr">提示词：默认 ▾</button></div>
 <div class="ar" id="aitg" style="display:none"><button id="aimp">补充到：选择导图 ▾</button></div>
 <p id="aicf">在这里选择 API、编辑提示词；操作在页面下方的工具栏里。</p><textarea id="ait" placeholder="把提纲粘贴到这里…" spellcheck="false"></textarea><div id="aier"></div>
 <div class="ar"><button id="aipa">粘贴</button><button id="aicl">清空</button><button id="aiwd">word</button><input type="file" id="aiwf" accept=".docx,.txt,text/plain" hidden><span class="sp" id="aic"></span><button id="aisd">发送</button></div>
+<div id="aikp"><div class="ar" id="kdsw"><button id="kdi" class="on">输入</button><button id="kdn">未命中</button></div>
+<div id="kdinp"><p id="kdh">标记：给对应的节点添加子节点；涂色：给对应的节点上色。每条重点一行。</p><textarea id="kdt" placeholder="粘贴老师的重点，每条一行…" spellcheck="false"></textarea><div id="kde"></div><div class="ar"><button id="kdw">word</button><span class="sp"></span><button id="kdm">标记</button><button id="kdp">涂色</button></div><div id="kdcl" hidden></div><input type="file" id="kdf" accept=".docx,.txt,text/plain" hidden></div>
+<div id="kdu" hidden><div id="kduh"></div><div id="kdul"></div><div class="ar"><span class="sp"></span><button id="kdclr">清除已处理</button></div></div></div>
+<div id="aiqp"><div id="aqs"></div><textarea id="aqt" placeholder="想问什么？可以不填，直接点「询问」" spellcheck="false"></textarea><div id="aqe"></div><div id="aqa" hidden></div><div class="ar"><button id="aqx">取消</button><span class="sp"></span><button id="aqc" hidden>复制</button><button id="aqk">询问</button></div></div>
 </div></div>
 <div id="aipk" hidden><div><h3>选择 API</h3><div id="aipl"></div><div class="ar"><button id="aipm">管理 API…</button><span class="sp"></span><button id="aipc">取消</button></div></div></div>
 <div id="aisp" hidden><div><div class="ah"><h3>预览 · 点 ✂ 手动分隔</h3></div><div id="aspt"></div><div id="aspl"></div><div class="ar"><button id="aspx">取消</button><span class="sp"></span><button id="aspo">发送</button></div></div></div>
@@ -307,7 +327,7 @@ body.lock #fs{pointer-events:none;opacity:.5}
 const $=s=>document.querySelector(s),W=$('#world'),S=$('#stage'),D=$('#dlg'),K='mm2';
 let uid=0;const nid=()=>'n'+Date.now().toString(36)+(uid++);
 const T=(t,...k)=>({id:nid(),t,k,c:false});
-let oqH=[],oqI=-1,pvTg=new Set(),pvOn=false,pvM=null,pg='t',nkMode=false,nkA=null,nlT=null,boxMode=false,MS=new Set(),CB=null,mkSty=null,mkMode=false,cnMode=false,cnA=null,cnP=null,sel=null,mask=false,rev=new Set(),hist=[],redo=[],V={x:10,y:10,k:1},hitSet=new Set(),forced=new Set(),nowId=null,hits=[],hi=-1;
+let cfgT='t',opEd=false,oqH=[],oqI=-1,pvTg=new Set(),pvOn=false,pvM=null,pg='t',nkMode=false,nkA=null,nlT=null,boxMode=false,MS=new Set(),CB=null,mkSty=null,mkMode=false,cnMode=false,cnA=null,cnP=null,sel=null,mask=false,rev=new Set(),hist=[],redo=[],V={x:10,y:10,k:1},hitSet=new Set(),forced=new Set(),nowId=null,hits=[],hi=-1;
 const mk=n=>({id:nid(),ts:Date.now(),root:T(n)});
 let DB=null;try{DB=JSON.parse(localStorage.getItem(K))}catch(e){}
 const DBOK=!!(DB&&DB.maps&&DB.maps.length);
@@ -536,18 +556,18 @@ let BC=[];try{BC=JSON.parse(localStorage.getItem('mmbar'))||[]}catch(e){}
 function normBC(){const seen=new Set();BC=BC.filter(x=>REG.some(r=>r.a===x.a)&&!seen.has(x.a)&&seen.add(x.a));REG.forEach(r=>{if(!seen.has(r.a)){const it={a:r.a,s:1},ci=BC.findIndex(x=>x.a==='cfg');ci>=0?BC.splice(ci,0,it):BC.push(it)}});BC.forEach(x=>{if(x.a==='cfg')x.s=1})}
 function buildBar(){$('#bar').replaceChildren(...BC.filter(x=>x.s).map(x=>{const r=REG.find(r=>r.a===x.a),b=document.createElement('button');b.dataset.a=x.a;b.textContent=x.a==='mask'&&mask?'取消遮挡':x.a==='box'&&boxMode?'退出框选':x.a==='link'&&cnMode?'退出连接':x.a==='brace'&&boxMode?'确认括起':r.l;return b}))}
 function saveBC(){try{localStorage.setItem('mmbar',JSON.stringify(BC))}catch(e){}buildBar()}
-function cfgRender(){$('#cl').replaceChildren(...BC.map((x,i)=>{const r=REG.find(r=>r.a===x.a),d=document.createElement('div');d.className='row';
- const c=document.createElement('input');c.type='checkbox';c.checked=!!x.s;c.disabled=x.a==='cfg';c.onchange=()=>{x.s=c.checked?1:0;saveBC()};
+function cfgRender(){const o=cfgT==='o',L=o?OBC:BC,R=o?OREG:REG,sv=o?osaveBC:saveBC;$('#cl').replaceChildren(...L.map((x,i)=>{const r=R.find(r=>r.a===x.a),d=document.createElement('div');d.className='row';
+ const c=document.createElement('input');c.type='checkbox';c.checked=!!x.s;c.disabled=x.a==='cfg';c.onchange=()=>{x.s=c.checked?1:0;sv()};
  const t=document.createElement('span');t.textContent=r.n;
- const u=document.createElement('button');u.textContent='↑';u.onclick=()=>{if(i>0){[BC[i-1],BC[i]]=[BC[i],BC[i-1]];saveBC();cfgRender()}};
- const w=document.createElement('button');w.textContent='↓';w.onclick=()=>{if(i<BC.length-1){[BC[i+1],BC[i]]=[BC[i],BC[i+1]];saveBC();cfgRender()}};
+ const u=document.createElement('button');u.textContent='↑';u.onclick=()=>{if(i>0){[L[i-1],L[i]]=[L[i],L[i-1]];sv();cfgRender()}};
+ const w=document.createElement('button');w.textContent='↓';w.onclick=()=>{if(i<L.length-1){[L[i+1],L[i]]=[L[i],L[i+1]];sv();cfgRender()}};
  d.append(c,t,u,w);return d}))}
 $('#cfgdone').onclick=()=>{$('#cfg').hidden=true};
-$('#cfgreset').onclick=()=>{BC=[];normBC();saveBC();cfgRender()};
+$('#cfgreset').onclick=()=>{if(cfgT==='o'){OBC=[];onormBC();osaveBC()}else{BC=[];normBC();saveBC()}cfgRender()};
 Object.assign(A,{
  mark(){if(!sel){toast('先选中一个节点');return}PAL.hidden=!PAL.hidden},
  text(){const o=[],w=(n,d)=>{o.push('\t'.repeat(d)+(n.t||'').replace(/\s*\n\s*/g,' '));n.k.forEach(c=>w(c,d+1))};w(root,0);dl(nm(cm)+'.txt',o.join('\n'),'text/plain')},
- cfg(){cfgRender();$('#cfg').hidden=false}});
+ cfg(){cfgT='t';cfgRender();$('#cfg').hidden=false}});
 /* v2.6：文件夹、框选、复制粘贴、连线 */
 let bxEl=null;
 function listRender(){const inF=new Set(DB.folders.map(f=>f.id)),out=[];
@@ -878,14 +898,15 @@ const AI_STYLE3='你是提纲结构分析助手。用户会给你一份按段落
 const AI_FMT3='输出格式（必须严格遵守）：只输出节点清单，不要解释、不要代码块。按原文顺序每个节点一行，六个字段用竖线“|”分隔：级别(1~5)|起点编号|终点编号|起点段落开头的几个字(照抄原文)|标题|一句话摘要。编号只写数字；终点是该节点（含下级）的最后一段；标题和摘要里不使用竖线；一级节点可以有多个。';
 const AI_STYLE4='你是重点定位助手。用户会给你一份导图节点清单（每行：[#编号] 节点路径 — 摘要）和老师划的重点（每条以 [K编号] 开头）。请为每条重点找出它所属的导图节点：选内容最贴合的、层级最深的节点；重点同时涉及几个节点时可以给多个；确实没有对应节点时留空。';
 const AI_FMT4='输出格式（必须严格遵守）：只输出结果，不要解释、不要代码块。每条重点一行，按重点顺序，格式为“K编号|节点编号,节点编号”；编号只写数字，节点编号之间用逗号分隔，没有对应节点时竖线后留空。';
-const PRK={n:'mmprompt',s:'mmprompt2',p:'mmprompt3',k:'mmprompt4'},STY={n:AI_STYLE,s:AI_STYLE2,p:AI_STYLE3,k:AI_STYLE4},FMT={n:AI_FMT,s:AI_FMT2,p:AI_FMT3,k:AI_FMT4},PRS={};
-['n','s','p','k'].forEach(k=>{PRS[k]={cur:'d',dt:null,list:[]};try{const j=JSON.parse(localStorage.getItem(PRK[k]));if(j&&Array.isArray(j.list))Object.assign(PRS[k],j)}catch(e){}});
+const AI_STYLE5='你是帮助学生读懂提纲和教材的助手。根据用户选中的原文作答：用户提了问题就针对问题回答；没有提问时，解释这段话的意思、关键概念和要点。用简洁清楚的中文，直接给出答案。';
+const PRK={n:'mmprompt',s:'mmprompt2',p:'mmprompt3',k:'mmprompt4',q:'mmprompt5'},STY={n:AI_STYLE,s:AI_STYLE2,p:AI_STYLE3,k:AI_STYLE4,q:AI_STYLE5},FMT={n:AI_FMT,s:AI_FMT2,p:AI_FMT3,k:AI_FMT4,q:''},PRS={};
+['n','s','p','k','q'].forEach(k=>{PRS[k]={cur:'d',dt:null,list:[]};try{const j=JSON.parse(localStorage.getItem(PRK[k]));if(j&&Array.isArray(j.list))Object.assign(PRS[k],j)}catch(e){}});
 let aiMode='n';
 const PR=()=>PRS[aiMode];
 const prSave=()=>{try{localStorage.setItem(PRK[aiMode],JSON.stringify(PR()))}catch(e){toast('保存失败：浏览器存储不可用')}};
 const prAll=()=>[{id:'d',name:'默认',text:PR().dt==null?STY[aiMode]:PR().dt}].concat(PR().list);
 const prCur=()=>prAll().find(x=>x.id===PR().cur)||prAll()[0];
-const aiSys=()=>(prCur().text.trim()||STY[aiMode])+'\n\n'+FMT[aiMode];
+const aiSys=()=>(prCur().text.trim()||STY[aiMode])+(FMT[aiMode]?'\n\n'+FMT[aiMode]:'');
 function prHead(){const b=$('#aipr');if(b)b.textContent='提示词：'+(prCur().name||'未命名')+' ▾'}
 function aiHead(){prHead();const c=aiCur();$('#aip').textContent=(c?c.name+(c.model?' · '+c.model:''):'选择 API')+' ▾'}
 const aiT=$('#ait');let aiCh=null,aiPos=0,AIB=0;
@@ -893,8 +914,8 @@ const aiT=$('#ait');let aiCh=null,aiPos=0,AIB=0;
 let aiTgt=null;
 const aiTgtM=()=>DB.maps.find(x=>x.id===aiTgt)||null;
 function aiTgtHead(){const m=aiTgtM();$('#aimp').textContent='补充到：'+(m?nm(m):'选择导图')+' ▾'}
-function aiSetMode(m){aiMode=m;$('#aitn').classList.toggle('on',m==='n');$('#aits').classList.toggle('on',m==='s');$('#aitp').classList.toggle('on',m==='p');$('#aitk').classList.toggle('on',m==='k');{const tp=pg==='t';['#aitn','#aits'].forEach(x=>$(x).style.display=tp?'':'none');['#aitp','#aitk'].forEach(x=>$(x).style.display=tp?'none':'')}$('#aitg').style.display=m==='s'?'':'none';aiT.placeholder=m==='s'?'把要补充的提纲粘贴到这里…':m==='p'?'导入 Word，或粘贴提纲（每个段落一行）…':'把提纲粘贴到这里…';$('#aier').textContent='';aiHead();aiTgtHead()}
-$('#aitn').onclick=()=>aiSetMode('n');$('#aits').onclick=()=>aiSetMode('s');$('#aitp').onclick=()=>aiSetMode('p');$('#aitk').onclick=()=>aiSetMode('k');
+function aiSetMode(m){aiMode=m;$('#aiw').dataset.m=m;['n','s','p','k','q'].forEach(x=>$('#ait'+x).classList.toggle('on',m===x));{const tp=pg==='t';['#aitn','#aits'].forEach(x=>$(x).style.display=tp?'':'none');['#aitp','#aitk','#aitq'].forEach(x=>$(x).style.display=tp?'none':'')}$('#aitg').style.display=m==='s'?'':'none';aiT.placeholder=m==='s'?'把要补充的提纲粘贴到这里…':m==='p'?'导入 Word，或粘贴提纲（每个段落一行）…':'把提纲粘贴到这里…';$('#aier').textContent='';aiHead();aiTgtHead();kpCnt()}
+$('#aitn').onclick=()=>aiSetMode('n');$('#aits').onclick=()=>aiSetMode('s');$('#aitp').onclick=()=>aiSetMode('p');$('#aitk').onclick=()=>aiSetMode('k');$('#aitq').onclick=()=>aiSetMode('q');
 let aiFc=new Set();
 function aiPickRender(){const box=$('#aiml');box.replaceChildren();const fo=id=>{const f=(DB.folders||[]).find(x=>x.id===id);return f?f.name:''};
  const mkb=m=>{const b=aiEl('button');b.append(aiEl('span','',(m.id===aiTgt?'✓ ':'')+nm(m)));if(m.id===DB.cur){const t=['当前导图',m.f?fo(m.f):''].filter(Boolean).join(' · ');b.append(aiEl('small','',t))}b.onclick=()=>{aiTgt=m.id;aiTgtHead();$('#aimk').hidden=true};return b};
@@ -1017,7 +1038,7 @@ function posBuild(out,P,mid){out=String(out).replace(/<think>[\s\S]*?<\/think>/g
  return{root:rt,n:ns.length,bad:ns.filter(x=>x.w).length}}
 const OL=['','#fde0e0','#ffe8c7','#dcf2e0','#eadcf7','#ffe94d'];let opPen=null,opFs=+localStorage.getItem('mmofs')||18;
 const opMsg=t=>{$('#ost').textContent=t||''},oc=()=>DB.outs.find(x=>x.id===DB.oc)||DB.outs[0]||null,omap=O=>O&&DB.maps.find(x=>x.id===O.mid);
-function aiOpen(){const t=pg==='t';if(t&&(aiMode==='p'||aiMode==='k'))aiMode='n';if(!t&&aiMode!=='p'&&aiMode!=='k')aiMode='p';$('#aiw').classList.toggle('cfg',!t);aiTgt=DB.cur;aiSetMode(aiMode);$('#aiw').hidden=false}
+function aiOpen(){const t=pg==='t';if(t&&(aiMode==='p'||aiMode==='k'||aiMode==='q'))aiMode='n';if(!t&&aiMode!=='p'&&aiMode!=='k'&&aiMode!=='q')aiMode='k';$('#aiw').classList.toggle('cfg',!t);aiTgt=DB.cur;aiSetMode(aiMode);$('#aiw').hidden=false}
 function opShow(on){pg=on?'m':'t';$('#op').hidden=!on;if(on){sel=null;opRender()}}
 $('#omp').onclick=()=>opShow(true);$('#otr').onclick=()=>{odOpen(false);opShow(false)};
 function odOpen(on){$('#od').classList.toggle('on',on);$('#oscrim').classList.toggle('on',on)}
@@ -1072,16 +1093,25 @@ function opSnap(){const O=oc();if(!O)return;const M=omap(O);opHist.push({oid:O.i
 function opUndo(){const O=oc();if(!O)return;let i=-1;for(let j=opHist.length-1;j>=0;j--)if(opHist[j].oid===O.id){i=j;break}if(i<0){toast('没有可撤回的操作');return}
  const d=JSON.parse(opHist.splice(i,1)[0].s);O.c=d.c;O.r=d.r;O.p=d.p;const M=omap(O);if(d.root&&M){M.root=d.root;M.ts=Date.now()}
  if(M&&cm===M)switchTo(M.id,true);else save();opRender();toast('已撤回')}
-function opRender(){const v=$('#opv'),O=oc(),M=omap(O);$('#oq').placeholder=O?'搜索「'+O.name+'」':'搜索提纲';v.style.setProperty('--ofs',opFs+'px');
+function opRender(){const v=$('#opv'),O=oc(),M=omap(O);if(opEd){const a=document.activeElement;if(a&&a.classList&&a.classList.contains('ot'))opCommit(a)}$('#oq').placeholder=O?'搜索「'+O.name+'」':'搜索提纲';v.style.setProperty('--ofs',opFs+'px');
  if(!O||!O.p.length){v.innerHTML='<p style="opacity:.6;padding:12px">还没有提纲：点左上角 ＋ 粘贴，或点下方「导入」选 Word。</p>';return}
  const st={},pc={},w=(n,dp)=>n.k.forEach(c=>{if(c.src&&c.src.d===O.id){(st[c.src.s]=st[c.src.s]||[]).push({lv:dp,t:(c.src.k?'★ ':'')+ttl1(c),w:c.src.w,k:c.src.k});if(c.m&&!c.src.k)for(let i=c.src.s;i<=c.src.e;i++)pc[i]=c.m}w(c,dp+1)});if(M)w(M.root,1);
  const man=O.c||{},f=document.createDocumentFragment();
- O.p.forEach((x,i)=>{const k=i+1;(st[k]||[]).forEach(b=>{const e=aiEl('div','ob'+(b.k?' kk':''),b.t+(b.w?' ⚠':''));e.style.marginLeft=(b.lv-1)*14+'px';f.append(e)});
-  const e=aiEl('div','op');e.dataset.i=k;e.append(aiEl('small','','P'+k),...opSeg(x,(O.r||{})[k]));const c=man[k]||pc[k];if(c)e.style.background=OL[c];f.append(e)});
- const y=v.scrollTop;v.replaceChildren(f);v.scrollTop=y;oqMark(false)}
+ let tb=null;
+ O.p.forEach((x,i)=>{const k=i+1,ts=st[k]||[];if(ts.length)tb=null;ts.forEach(b=>{const e=aiEl('div','ob'+(b.k?' kk':''),b.t+(b.w?' ⚠':''));e.style.marginLeft=(b.lv-1)*14+'px';f.append(e)});
+  const isT=!opEd&&opTR(O.p,i),e=aiEl(isT?'tr':'div','op');e.dataset.i=k;
+  if(isT){const rr=(O.r||{})[k],td0=aiEl('td','tl'),cs=opCells(x);td0.append(aiEl('small','','P'+k));e.append(td0);cs.forEach(([a,b],j)=>{const td=aiEl('td','tc');td.append(...opSegR(x,rr,a,b));if(j<cs.length-1)td.append(aiEl('span','tsep',' | '));e.append(td)})}
+  else if(opEd){const t=aiEl('span','ot',x);t.contentEditable='true';t.spellcheck=false;e.append(aiEl('small','','P'+k),t)}
+  else e.append(aiEl('small','','P'+k),...opSeg(x,(O.r||{})[k]));
+  const c=man[k]||pc[k];if(c)e.style.background=OL[c];
+  if(isT){if(!tb){tb=aiEl('table','tb');f.append(tb)}tb.append(e)}else{tb=null;f.append(e)}});
+ const y=v.scrollTop;v.replaceChildren(f);v.scrollTop=y;oqMark(false);kpCnt()}
 const readLines=async f=>/\.docx$/i.test(f.name)?await docxBlocks(f,true):(await readTxt(f)).replace(/\r/g,'').split('\n').filter(x=>x.trim());
 function opPal(){const p=$('#opal');p.replaceChildren(...[1,2,3,4,5,0].map(i=>{const b=aiEl('button','',i?'':'×');if(i)b.style.background=MC[i];b.dataset.c=i;if(i===opPen)b.style.outline='3px solid var(--ink)';return b}));p.hidden=opPen===null}
 /* v4.5.2：选中一段文字再点颜色，只涂选中的部分（O.r[段号]=[[起,止,色]…]）；不选中则点段落涂整段 */
+const opTR=(p,i)=>{const t=q=>q!=null&&q.includes(' | ');return t(p[i])&&(t(p[i-1])||t(p[i+1]))};
+const opCells=x=>{const r=[];let a=0;for(;;){const j=x.indexOf(' | ',a);if(j<0){r.push([a,x.length]);break}r.push([a,j]);a=j+3}return r};
+const opSegR=(x,r,a,b)=>opSeg(x.slice(a,b),(r||[]).map(([s,e,c])=>[Math.max(s,a)-a,Math.min(e,b)-a,c]).filter(([s,e])=>e>s));
 function opSeg(x,r){if(!r||!r.length)return[x];const o=[];let p=0;for(const[s,e,c]of r){const a=Math.min(s,x.length),b=Math.min(e,x.length);if(b<=a||a<p)continue;if(a>p)o.push(x.slice(p,a));const sp=aiEl('span','',x.slice(a,b));sp.style.background=OL[c];sp.style.borderRadius='3px';o.push(sp);p=b}if(p<x.length)o.push(x.slice(p));return o}
 function opPaint(O,i,s,e,c){const R=O.r=O.r||{},o=[];for(const[x,y,z]of(R[i]||[])){if(y<=s||x>=e){o.push([x,y,z]);continue}if(x<s)o.push([x,s,z]);if(y>e)o.push([e,y,z])}if(c)o.push([s,e,c]);o.sort((p,q)=>p[0]-q[0]);const m=[];for(const r of o){const l=m[m.length-1];if(l&&l[1]===r[0]&&l[2]===r[2])l[1]=r[1];else m.push(r)}if(m.length)R[i]=m;else delete R[i]}
 function opSelPaint(c){const s=getSelection(),O=oc();if(!O||!s||s.isCollapsed||!s.rangeCount||!$('#opv').contains(s.anchorNode))return false;
@@ -1109,10 +1139,25 @@ $('#pvb').addEventListener('wheel',e=>{if(!(e.ctrlKey||e.metaKey))return;e.preve
  b.addEventListener('touchmove',e=>{if(e.touches.length!==2||!d0)return;if(e.cancelable)e.preventDefault();const r=b.getBoundingClientRect(),t=e.touches;pvApply(k0*ds(t)/d0,(t[0].clientX+t[1].clientX)/2-r.left,(t[0].clientY+t[1].clientY)/2-r.top)},{passive:false});
  b.addEventListener('touchend',e=>{if(e.touches.length<2)d0=0})})();
 $('#pve').onclick=()=>{const M=omap(oc());$('#pv').hidden=true;if(M){switchTo(M.id,true);opShow(false);toast('已在导图页打开')}};
-const OA={imp(){$('#opf').click()},loc:posGo,kp(){$('#kde').textContent='';$('#kdcl').hidden=true;const O=oc();if(kpMiss&&kpLast&&O&&kpLast.oid===O.id)kpUShow();else{kpMiss=null;$('#kdu').hidden=true}$('#kd').hidden=false},map:pvOpen,undo:opUndo,
- pen(){opPen=opPen===null?1:null;opPal();$('[data-o=pen]').textContent=opPen===null?'上色':'退出上色'},
+const OA={imp(){$('#opf').click()},loc:posGo,map:pvOpen,undo:opUndo,
+ pen(){opPen=opPen===null?1:null;opPal();obarLabels()},
  fm(){opFs=Math.max(12,opFs-1);try{localStorage.setItem('mmofs',opFs)}catch(e){}opRender()},fp(){opFs=Math.min(32,opFs+1);try{localStorage.setItem('mmofs',opFs)}catch(e){}opRender()}};
-$('#opb').replaceChildren(...[['imp','导入'],['loc','定位'],['ck','分块'],['kp','重点'],['map','导图'],['pen','上色'],['undo','撤回'],['fm','A−'],['fp','A+']].map(([a,l])=>{const b=aiEl('button','',l);b.dataset.o=a;return b}));
+/* v4.6.1：提纲页工具栏自定义（同导图页，勾选显示/调顺序）；编辑模式；表格渲染 */
+const OREG=[['imp','导入'],['loc','定位'],['ck','分块'],['map','导图'],['pen','上色'],['undo','撤回'],['edit','编辑'],['ask','询问','选中文字后询问模型'],['fm','A−','字号减小'],['fp','A+','字号增大'],['cfg','自定义']].map(x=>({a:x[0],l:x[1],n:x[2]||x[1]}));
+let OBC=[];try{OBC=JSON.parse(localStorage.getItem('mmobar'))||[]}catch(e){}
+function onormBC(){const seen=new Set();OBC=OBC.filter(x=>OREG.some(r=>r.a===x.a)&&!seen.has(x.a)&&seen.add(x.a));OREG.forEach(r=>{if(!seen.has(r.a)){const it={a:r.a,s:1},ci=OBC.findIndex(x=>x.a==='cfg');ci>=0?OBC.splice(ci,0,it):OBC.push(it)}});OBC.forEach(x=>{if(x.a==='cfg')x.s=1})}
+function obarLabels(){const p=$('[data-o=pen]'),e=$('[data-o=edit]');if(p)p.textContent=opPen===null?'上色':'退出上色';if(e)e.textContent=opEd?'完成编辑':'编辑'}
+function obuildBar(){$('#opb').replaceChildren(...OBC.filter(x=>x.s).map(x=>{const r=OREG.find(r=>r.a===x.a),b=aiEl('button','',r.l);b.dataset.o=x.a;return b}));obarLabels()}
+function osaveBC(){try{localStorage.setItem('mmobar',JSON.stringify(OBC))}catch(e){}obuildBar()}
+onormBC();obuildBar();
+OA.cfg=()=>{cfgT='o';cfgRender();$('#cfg').hidden=false};
+function opCommit(el){const O=oc(),p=el.closest('.op');if(!O||!p)return;const i=+p.dataset.i,old=O.p[i-1],t=el.textContent.replace(/\s*\n\s*/g,' ').trim();
+ if(!t){el.textContent=old;toast('段落不能为空');return}if(t===old)return;opSnap();O.p[i-1]=t;save()}
+OA.edit=()=>{if(opEd){const a=document.activeElement;if(a&&a.classList&&a.classList.contains('ot'))opCommit(a)}opEd=!opEd;if(opEd){opPen=null;opPal()}obarLabels();opRender();toast(opEd?'编辑：点段落改字，点别处自动保存（可撤回）':'已退出编辑')};
+$('#opv').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('ot'))opCommit(e.target)});
+$('#opv').addEventListener('keydown',e=>{const t=e.target;if(!t.classList||!t.classList.contains('ot'))return;e.stopPropagation();if(e.key==='Enter'){e.preventDefault();t.blur()}});
+$('#opv').addEventListener('paste',e=>{const t=e.target;if(!t.classList||!t.classList.contains('ot'))return;e.preventDefault();document.execCommand('insertText',false,(e.clipboardData.getData('text/plain')||'').replace(/\s*\n\s*/g,' '))});
+
 $('#opb').onclick=e=>{const a=e.target.dataset.o;if(a&&OA[a])OA[a]()};
 $('#opf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;opMsg('');
  try{const bl=await readLines(f);if(!bl.length){opMsg('文件里没有读到文字');return}
@@ -1125,7 +1170,7 @@ const posNum=x=>+(String(x).match(/\d+/)||[0])[0];
 function posRows(out){const R=[];for(const ln of String(out).replace(/<think>[\s\S]*?<\/think>/gi,'').replace(/\r/g,'').split('\n')){const c=ln.split('|');if(c.length<5)continue;const lv=posNum(c[0]),s=posNum(c[1]);if(lv<1||lv>5||s<1)continue;R.push({c,lv,s})}return R}
 const posSkel=R=>R.filter((r,i)=>r.lv<=3||i>=R.length-40).map(r=>r.lv+'|'+r.s+'|'+(r.c.length>5?r.c.slice(4,-1):r.c.slice(4)).join('|').trim()).join('\n');
 OA.ck=()=>{const v=prompt('提纲定位：每块发送多少字？（0＝不分块，一次发完）',CK);if(v===null||!v.trim())return;let n=Math.round(+v);if(!isFinite(n)||n<0){toast('请输入数字');return}if(n>0&&n<500)n=500;CK=n;try{localStorage.setItem('mmck',n)}catch(e){}toast(n?'每块约 '+n+' 字':'不分块，一次发完')};
-async function posGo(){const a=aiCur(),b=$('[data-o=loc]'),O=oc();
+async function posGo(){const a=aiCur(),b=$('[data-o=loc]')||document.createElement('button'),O=oc();
  if(aiAb){aiAb.abort();return}
  if(!O||!O.p.length){opMsg('先导入或新建提纲');return}
  if(!a){opMsg('请先在 ✨ 里选择或添加 API');return}
@@ -1175,39 +1220,72 @@ function fsToggle(){const d=document,e=d.documentElement;
  try{const r=f.call(e);if(r&&r.catch)r.catch(()=>toast('全屏失败'))}catch(x){toast('全屏失败')}}
 $('#fs').onclick=fsToggle;$('#ofs').onclick=fsToggle;
 /* 重点：粘贴 → 模型对应节点 → 标记（子节点）/ 涂色 */
+/* v4.6.2：询问（选中文字 → 复用 AI 窗口）；重点并入 AI 窗口，未命中按提纲保存 */
+let opRng=null,opRngT=0,aqSel=null,aqRun=false;
+document.addEventListener('selectionchange',()=>{const s=getSelection();if(s&&!s.isCollapsed&&s.rangeCount&&$('#opv').contains(s.anchorNode)){opRng=s.getRangeAt(0).cloneRange();opRngT=Date.now()}});
+$('#opb').addEventListener('mousedown',e=>e.preventDefault());
+function opRangeText(r,O){const ps=[],parts=[];$('#opv').querySelectorAll('.op').forEach(el=>{if(!r.intersectsNode(el))return;const i=+el.dataset.i,x=O.p[i-1],len=x.length,off=(nd,o)=>{const q=document.createRange();q.setStartAfter(el.firstChild);q.setEnd(nd,o);return q.toString().length};
+ let a=el.contains(r.startContainer)?off(r.startContainer,r.startOffset):0,b=el.contains(r.endContainer)?off(r.endContainer,r.endOffset):len;a=Math.max(0,Math.min(len,a));b=Math.max(0,Math.min(len,b));if(b>a){ps.push(i);parts.push(x.slice(a,b))}});return{ps,t:parts.join('\n')}}
+OA.ask=()=>{const O=oc();if(!O)return;let r=null;const s=getSelection();
+ if(s&&!s.isCollapsed&&s.rangeCount&&$('#opv').contains(s.anchorNode))r=s.getRangeAt(0);
+ else if(opRng&&Date.now()-opRngT<20000&&!opRng.collapsed&&$('#opv').contains(opRng.commonAncestorContainer))r=opRng;
+ aqSel=null;if(r){const q=opRangeText(r,O);if(q.t.trim()){const a=q.ps[0],b=q.ps[q.ps.length-1];let ctx='';const full=q.ps.every(i=>q.t.includes(O.p[i-1]));if(!full)ctx=q.ps.map(i=>'[P'+i+'] '+O.p[i-1]).join('\n').slice(0,4000);aqSel={t:q.t,a,b,ctx}}}
+ $('#aqs').textContent=aqSel?'P'+aqSel.a+(aqSel.b>aqSel.a?'–P'+aqSel.b:'')+'：'+aqSel.t:'（没有选中文字：直接输入问题）';
+ $('#aqt').value='';$('#aqe').textContent='';$('#aqa').hidden=true;$('#aqa').textContent='';$('#aqc').hidden=true;
+ aiMode='q';aiOpen();if(getSelection())getSelection().removeAllRanges();opRng=null};
+async function aqGo(){const a=aiCur(),er=$('#aqe'),bt=$('#aqk');er.textContent='';if(aiAb)return;
+ const q=$('#aqt').value.trim();if(!aqSel&&!q){er.textContent='先在提纲里选中一段文字，或输入问题';return}
+ if(!a){er.textContent='请先选择或添加 API（上方「选择 API」）';return}
+ if(/[^\x20-\x7e]/.test(a.key)){er.textContent='密钥里有非英文字符，请到 ⚙ 设置里检查';return}
+ aiMode='q';const sys=aiSys(),ab=aiAb=new AbortController(),tmo=setTimeout(()=>ab.abort(),180000);aqRun=true;bt.disabled=true;bt.textContent='生成中…';$('#aqa').hidden=true;$('#aqc').hidden=true;
+ const u=(aqSel?'【选中的原文（P'+aqSel.a+(aqSel.b>aqSel.a?'–P'+aqSel.b:'')+'）】\n'+aqSel.t+(aqSel.ctx?'\n\n【所在段落】\n'+aqSel.ctx:'')+'\n\n':'')+'【问题】\n'+(q||'（没有提问，请解释上面这段内容）');
+ try{const{out,ct}=await aiCall(a,sys,u,ab),t=String(out).replace(/<think>[\s\S]*?<\/think>/gi,'').trim();$('#aqa').textContent=t||'（模型没有返回内容）';$('#aqa').hidden=false;$('#aqc').hidden=false;if(ct)er.textContent='输出被截断，后面可能缺失'}
+ catch(e){er.textContent=e.name==='AbortError'?'已取消或超时（3 分钟）':e instanceof TypeError?'请求失败：地址有误、网络不通，或该服务商不允许浏览器直接访问（跨域 CORS）':'失败：'+e.message}
+ finally{clearTimeout(tmo);aiAb=null;aqRun=false;bt.disabled=false;bt.textContent='询问'}}
+$('#aqk').onclick=aqGo;
+$('#aqx').onclick=()=>{if(aqRun&&aiAb)aiAb.abort();$('#aiw').hidden=true};
+$('#aqt').addEventListener('keydown',e=>e.stopPropagation());
+$('#aqc').onclick=async()=>{const t=$('#aqa').textContent;try{await navigator.clipboard.writeText(t);toast('已复制')}catch(e){const r=document.createRange();r.selectNodeContents($('#aqa'));const s=getSelection();s.removeAllRanges();s.addRange(r);toast('请长按手动复制（已全选）')}};
+
 /* v4.5.2：没命中的重点，手动搜索并指定节点；提纲页上色支持选中半句 */
-let kpMiss=null,kpLast=null,kpIdx=-1,kpList=[];
+let kpIdx=-1,kpList=[];
 const kpDo=(M,f)=>{if(cm===M)mut(f);else{f();M.ts=Date.now();save()}};
 function kpPut(n,t,mode,col){if(mode==='paint'){n.m=col;return 1}if(n.k.some(c=>c.t===t))return 0;const c=T(t);if(n.src){c.src={...n.src,m:'',k:1};delete c.src.w}n.c=false;n.k.push(c);return 1}
-function kpUShow(){const box=$('#kdu'),ls=$('#kdul');if(!kpMiss||!kpMiss.length||!kpLast){box.hidden=true;return}
- const left=kpMiss.filter(x=>!x.to).length;$('#kduh').textContent=left?'没命中 '+left+' 条，点「指定」手动选节点（'+(kpLast.mode==='paint'?'选中后给该节点涂色':'选中后在该节点下添加子节点')+'）':'没命中的都处理完了';
- ls.replaceChildren(...kpMiss.map((x,i)=>{const d=aiEl('div','ku'+(x.to?' ok':'')),b=aiEl('button','',x.to?'✓':'指定');d.append(aiEl('span','',x.to?x.t+'  →  '+x.to:x.t),b);if(x.to)b.disabled=true;else b.onclick=()=>kpOpenPick(i);return d}));box.hidden=false}
+function kpMs(){const O=oc();return O&&O.km||[]}
+function kpCnt(){const n=kpMs().filter(x=>!x.to).length,b=$('#kdn');if(b)b.textContent='未命中'+(n?'（'+n+'）':'')}
+function kpPanel(w){$('#kdinp').hidden=w==='u';$('#kdu').hidden=w!=='u';$('#kdi').classList.toggle('on',w!=='u');$('#kdn').classList.toggle('on',w==='u');if(w==='u')kpUShow()}
+function kpUShow(){const km=kpMs(),left=km.filter(x=>!x.to).length;kpCnt();
+ $('#kduh').textContent=!km.length?'还没有未命中的重点':left?'没命中 '+left+' 条，点「指定」手动选节点（涂色的给该节点涂色，标记的在该节点下添加子节点）':'没命中的都处理完了';
+ $('#kdul').replaceChildren(...km.map((x,i)=>{const d=aiEl('div','ku'+(x.to?' ok':''));d.append(aiEl('span','',(x.mode==='paint'?'🎨 ':'🏷 ')+(x.to?x.t+'  →  '+x.to:x.t)));
+  if(x.to)d.append(aiEl('b','','✓'));else{const b=aiEl('button','','指定');b.onclick=()=>kpOpenPick(i);d.append(b)}
+  const r=aiEl('button','','×');r.setAttribute('aria-label','删除');r.onclick=()=>{km.splice(i,1);save();kpUShow()};d.append(r);return d}))}
+$('#kdi').onclick=()=>kpPanel('i');$('#kdn').onclick=()=>kpPanel('u');
+$('#kdclr').onclick=()=>{const O=oc();if(!O||!O.km)return;O.km=O.km.filter(x=>!x.to);save();kpUShow()};
 function kpAllNodes(M){const o=[],w=(n,p)=>n.k.forEach(c=>{const t=(c.t||'').replace(/\s*\n\s*/g,' ').trim()||'（空）',q=p.concat(t);o.push({id:c.id,p:q,s:q.join(' › ').toLowerCase()});w(c,q)});w(M.root,[]);return o}
 function kpFind(n,id){for(const c of n.k){if(c.id===id)return c;const r=kpFind(c,id);if(r)return r}return null}
-function kpOpenPick(i){const O=oc(),M=omap(O);if(!M||!kpLast||kpLast.mid!==M.id){toast('导图已变动，请重新点「标记」或「涂色」');return}
- kpIdx=i;kpList=kpAllNodes(M);$('#kpt').textContent='重点：'+kpMiss[i].t.slice(0,80);$('#kps').value='';kpFilter();$('#kpk').hidden=false;$('#kps').focus()}
+function kpOpenPick(i){const O=oc(),M=omap(O),it=kpMs()[i];if(!M||!it||it.mid!==M.id){toast('这份提纲的导图已换了，这条没法指定，请删除');return}
+ kpIdx=i;kpList=kpAllNodes(M);$('#kpt').textContent='重点：'+it.t.slice(0,80);$('#kps').value='';kpFilter();$('#kpk').hidden=false;$('#kps').focus()}
 function kpFilter(){const q=$('#kps').value.toLowerCase().split(/\s+/).filter(Boolean),r=kpList.filter(x=>q.every(w=>x.s.includes(w))),box=$('#kpl');
  box.replaceChildren(...r.slice(0,150).map(x=>{const b=aiEl('button','kpi'),pre=x.p.slice(0,-1).join(' › ');b.append(aiEl('b','',x.p[x.p.length-1]));if(pre)b.append(aiEl('small','',pre));b.onclick=()=>kpPick(x);return b}));
  if(!r.length)box.append(aiEl('p','ai-e','没有匹配的节点'));else if(r.length>150)box.append(aiEl('p','ai-e','还有 '+(r.length-150)+' 个，继续输入关键词缩小范围'))}
-function kpPick(x){const O=oc(),M=omap(O),it=kpMiss&&kpMiss[kpIdx],n=M&&kpLast&&kpLast.mid===M.id&&kpFind(M.root,x.id);
+function kpPick(x){const O=oc(),M=omap(O),it=kpMs()[kpIdx],n=M&&it&&it.mid===M.id&&kpFind(M.root,x.id);
  if(!it||!n){$('#kpk').hidden=true;return}
- opSnap();kpDo(M,()=>{kpPut(n,it.t,kpLast.mode,kpLast.col)});it.to=x.p[x.p.length-1];$('#kpk').hidden=true;opRender();kpUShow();toast(kpLast.mode==='paint'?'已涂色':'已添加子节点')}
+ opSnap();kpDo(M,()=>{kpPut(n,it.t,it.mode,it.col)});it.to=x.p[x.p.length-1];$('#kpk').hidden=true;save();opRender();kpUShow();toast(it.mode==='paint'?'已涂色':'已添加子节点')}
 $('#kps').oninput=kpFilter;$('#kps').addEventListener('keydown',e=>e.stopPropagation());$('#kpx').onclick=()=>{$('#kpk').hidden=true};$('#kpk').addEventListener('click',e=>{if(e.target.id==='kpk')$('#kpk').hidden=true});
 $('#kdt').addEventListener('keydown',e=>e.stopPropagation());
-$('#kdc').onclick=()=>{if(aiAb)aiAb.abort();$('#kd').hidden=true};
 $('#kdw').onclick=()=>$('#kdf').click();
 $('#kdf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{$('#kdt').value=(await readLines(f)).join('\n')}catch(err){$('#kde').textContent='读取失败：'+err.message}};
 $('#kdcl').replaceChildren(...[1,2,3,4,5].map(i=>{const b=aiEl('button','');b.style.background=MC[i];b.title=MN[i-1]||'';b.onclick=()=>kpGo2('paint',i);return b}));
 $('#kdm').onclick=()=>{$('#kdcl').hidden=true;kpGo2('mark')};
 $('#kdp').onclick=()=>{$('#kdcl').hidden=!$('#kdcl').hidden};
-async function kpGo2(mode,col){const a=aiCur(),er=$('#kde'),K=$('#kdt').value.split('\n').map(x=>x.trim()).filter(Boolean),O=oc(),M=omap(O);er.textContent='';
+async function kpGo2(mode,col){const a=aiCur(),er=$('#kde'),K=$('#kdt').value.split('\n').map(x=>x.trim()).filter(Boolean),O=oc(),M=omap(O);er.textContent='';$('#kdcl').hidden=true;
  if(aiAb)return;
  if(!K.length){er.textContent='先粘贴重点';return}if(!a){er.textContent='请先在 ✨ 里选择或添加 API';return}
  if(/[^\x20-\x7e]/.test(a.key)){er.textContent='密钥里有非英文字符，请到 ✨ 设置里检查';return}
  if(!M||!cnt(M.root)){er.textContent='这份提纲还没有生成导图：先「定位」';return}
  const ids=[null],ix={},o=[],w=(n,p)=>n.k.forEach(c=>{const q=p.concat((c.t||'').replace(/\s*\n\s*/g,' ').trim()||'（空）');ids.push(c.id);ix[c.id]=c;o.push('[#'+(ids.length-1)+'] '+q.join(' > ')+(c.src&&c.src.m?' — '+c.src.m:''));w(c,q)});
  w(M.root,[]);
- aiMode='k';const ab=aiAb=new AbortController(),bs=[$('#kdm'),$('#kdp')];bs.forEach(b=>b.disabled=true);er.textContent='生成中…';kpMiss=null;$('#kdu').hidden=true;
+ aiMode='k';const ab=aiAb=new AbortController(),bs=[$('#kdm'),$('#kdp')];bs.forEach(b=>b.disabled=true);er.textContent='生成中…';
  const tmo=setTimeout(()=>ab.abort(),300000);
  try{const{out,ct}=await aiCall(a,aiSys(),'【导图节点】\n'+o.join('\n')+'\n\n【老师的重点】\n'+K.map((x,i)=>'[K'+(i+1)+'] '+x).join('\n'),ab),res=K.map(()=>[]);
   for(const ln of String(out).replace(/<think>[\s\S]*?<\/think>/gi,'').split('\n')){const c=ln.split('|');if(c.length<2)continue;const k=+(c[0].match(/\d+/)||[0])[0];if(k<1||k>K.length)continue;(c[1].match(/\d+/g)||[]).forEach(x=>{const id=ids[+x];if(id&&!res[k-1].includes(id))res[k-1].push(id)})}
@@ -1215,9 +1293,9 @@ async function kpGo2(mode,col){const a=aiCur(),er=$('#kde'),K=$('#kdt').value.sp
   let cnt2=0;const f=()=>res.forEach((r,i)=>r.forEach(id=>{const n=ix[id];if(n)cnt2+=kpPut(n,K[i],mode,col)}));
   opSnap();kpDo(M,f);
   opRender();const miss=K.filter((t,i)=>!res[i].length);
-  if(miss.length){kpLast={mode,col,mid:M.id,oid:O.id};kpMiss=miss.map(t=>({t,to:''}));kpUShow()}else{kpMiss=null;$('#kd').hidden=true}
+  if(miss.length){const km=O.km=O.km||[];miss.forEach(t=>{const j=km.findIndex(x=>x.t===t&&!x.to),it={t,to:'',mode,col:col||0,mid:M.id,ts:Date.now()};if(j>=0)km[j]=it;else km.push(it)});save();kpPanel('u')}else{kpCnt();$('#aiw').hidden=true}
   toast((mode==='paint'?'已涂色 ':'已标记 ')+res.filter(r=>r.length).length+'/'+K.length+' 条重点（'+(mode==='paint'?'涂了 '+cnt2+' 个节点':'新增 '+cnt2+' 个子节点')+'）'+(ct?'；输出被截断，后面可能缺失':'')+(miss.length?'；'+miss.length+' 条没命中，可手动指定':''))}
- catch(e){er.textContent=e.name==='AbortError'?'已取消或超时（5 分钟）':e instanceof TypeError?'请求失败：地址有误、网络不通，或该服务商不允许浏览器直接访问（跨域 CORS）':'失败：'+e.message}
+ catch(e){kpPanel('i');er.textContent=e.name==='AbortError'?'已取消或超时（5 分钟）':e instanceof TypeError?'请求失败：地址有误、网络不通，或该服务商不允许浏览器直接访问（跨域 CORS）':'失败：'+e.message}
  finally{clearTimeout(tmo);aiAb=null;bs.forEach(b=>b.disabled=false);if(er.textContent==='生成中…')er.textContent=''}}
 function srcHtml(n){const s=n.src;if(!s)return'';const ol=DB.outs.find(x=>x.id===s.d),p=ol&&ol.p;if(!p)return'';
  const row=(i,c)=>'<div class="'+c+'"><small>P'+i+'</small> '+ntEsc(p[i-1])+'</div>';let o='';
@@ -1297,8 +1375,8 @@ $('#aig').onclick=aiList;
 const prE=$('#aipe'),prSel=$('#aipsel'),prTx=$('#aipt'),prNm=$('#aipn');
 function prFill(){const P=PR(),p=prCur(),d=p.id==='d';prSel.replaceChildren();prAll().forEach(x=>prSel.add(new Option(x.name||'未命名',x.id)));prSel.value=p.id;prTx.value=p.text;prNm.value=d?'':p.name;
  $('#aipnw').style.display=d?'none':'';$('#aipd').style.display=d?'none':'';$('#aipr2').style.display=d?'':'none';$('#aipr2').disabled=P.dt==null;
- $('#aipti').textContent='提示词 · '+(aiMode==='s'?'补充到已有导图':aiMode==='p'?'提纲定位':aiMode==='k'?'重点映射':'新建导图');
- $('#aiph').textContent=aiMode==='k'?'输出格式（K编号|节点编号）由程序自动附加，这里只写整理要求，留空则用默认。修改会自动保存。':aiMode==='p'?'输出格式（逐行节点清单）由程序自动附加，这里只写整理要求，留空则用默认。修改会自动保存。':aiMode==='s'?'输出格式（@备注 / @新增 改动清单）由程序自动附加，这里只写整理要求，留空则用默认。修改会自动保存。':'输出格式（# 根节点 + 缩进列表）由程序自动附加，这里只写风格要求，留空则用默认。修改会自动保存。'}
+ $('#aipti').textContent='提示词 · '+(aiMode==='s'?'补充到已有导图':aiMode==='p'?'提纲定位':aiMode==='k'?'重点映射':aiMode==='q'?'询问':'新建导图');
+ $('#aiph').textContent=aiMode==='q'?'没有固定的输出格式，这里写回答的要求，留空则用默认。修改会自动保存。':aiMode==='k'?'输出格式（K编号|节点编号）由程序自动附加，这里只写整理要求，留空则用默认。修改会自动保存。':aiMode==='p'?'输出格式（逐行节点清单）由程序自动附加，这里只写整理要求，留空则用默认。修改会自动保存。':aiMode==='s'?'输出格式（@备注 / @新增 改动清单）由程序自动附加，这里只写整理要求，留空则用默认。修改会自动保存。':'输出格式（# 根节点 + 缩进列表）由程序自动附加，这里只写风格要求，留空则用默认。修改会自动保存。'}
 function prClose(){prE.hidden=true;aiHead()}
 $('#aipr').onclick=()=>{prFill();prE.hidden=false};
 $('#aipx').onclick=prClose;
