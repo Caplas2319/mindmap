@@ -245,7 +245,7 @@ body.lock #fs{pointer-events:none;opacity:.5}
 
 #aikp,#aiqp{display:none;flex-direction:column;gap:10px}
 #aiw[data-m=k] #aikp,#aiw[data-m=u] #aikp,#aiw[data-m=q] #aiqp{display:flex}
-#aiw[data-m=u]>div>.ar:not(#aitab),#aiw[data-m=u] #aicf,#aiw[data-m=q] #aitab{display:none!important}#kdtip{font-size:14px;border:1px dashed var(--ink);border-radius:8px;padding:6px 8px}#kdtip[hidden]{display:none}
+#aiw[data-m=u]>div>.ar:not(#aitab),#aiw[data-m=u] #aicf,#aiw[data-m=q] #aitab,#aiw[data-m=p] #aitab,#aiw[data-m=p] #aicf,#aiw:not([data-m=p]) #locp{display:none!important}#opv.noh .ob:not(.kk){display:none}#kdtip{font-size:14px;border:1px dashed var(--ink);border-radius:8px;padding:6px 8px}#kdtip[hidden]{display:none}
 #kdul details{border-bottom:1px solid #0003}#kdul summary{padding:8px 0;font-size:14px;cursor:pointer}
 #aiw.cfg:not([data-m=p]) #aicf{display:none}
 #kdsw button{flex:1;padding:6px 8px}#kdsw button.on{background:var(--ink);color:var(--paper)}
@@ -290,7 +290,7 @@ body.lock #fs{pointer-events:none;opacity:.5}
 <div id="dlg" hidden><div><textarea></textarea><div class="r" id="bt"><div id="fmt"><button id="fsup">上标</button><button id="fsub">下标</button><button id="fnor">还原</button></div><div class="rr"><button id="no">取消</button><button id="ok">确定</button></div></div></div></div>
 <div id="aiw" hidden><div>
 <div class="ah"><h3>✨ AI 导图</h3><button id="aix" aria-label="关闭">×</button></div>
-<div class="ar" id="aitab"><button id="aitn" class="on">新建导图</button><button id="aits">补充到已有导图</button><button id="aitp">提纲定位</button><button id="aitk">重点映射</button><button id="aitu">未命中</button></div>
+<div class="ar" id="aitab"><button id="aitn" class="on">新建导图</button><button id="aits">补充到已有导图</button><button id="aitk">重点映射</button><button id="aitu">未命中</button></div>
 <div class="ar"><button id="aip">选择 API ▾</button><button id="aig">⚙ 设置</button></div>
 <div class="ar"><button id="aipr">提示词：默认 ▾</button></div>
 <div class="ar" id="aitg" style="display:none"><button id="aimp">补充到：选择导图 ▾</button></div>
@@ -298,6 +298,7 @@ body.lock #fs{pointer-events:none;opacity:.5}
 <div class="ar"><button id="aipa">粘贴</button><button id="aicl">清空</button><button id="aiwd">word</button><input type="file" id="aiwf" accept=".docx,.txt,text/plain" hidden><span class="sp" id="aic"></span><button id="aisd">发送</button></div>
 <div id="aikp"><div id="kdinp"><p id="kdh">标记：给对应的节点添加子节点；涂色：给对应的节点上色。每条重点一行。</p><textarea id="kdt" placeholder="粘贴老师的重点，每条一行…" spellcheck="false"></textarea><div id="kde"></div><div id="kdtip" hidden></div><div class="ar"><button id="kdw">word</button><span class="sp"></span><button id="kdm">标记</button><button id="kdp">涂色</button></div><div id="kdcl" hidden></div><input type="file" id="kdf" accept=".docx,.txt,text/plain" hidden></div>
 <div id="kdu" hidden><div id="kduh"></div><div id="kdul"></div><div class="ar"><span class="sp"></span><button id="kdclr">清除已处理</button></div></div></div>
+<div id="locp" class="ar"><span class="sp"></span><button id="locgo">开始定位</button></div>
 <div id="aiqp"><div id="aqs"></div><textarea id="aqt" placeholder="想问什么？可以不填，直接点「询问」" spellcheck="false"></textarea><div id="aqe"></div><div id="aqa" hidden></div><div class="ar"><button id="aqx">取消</button><span class="sp"></span><button id="aqc" hidden>复制</button><button id="aqk">询问</button></div></div>
 </div></div>
 <div id="aipk" hidden><div><h3>选择 API</h3><div id="aipl"></div><div class="ar"><button id="aipm">管理 API…</button><span class="sp"></span><button id="aipc">取消</button></div></div></div>
@@ -926,8 +927,8 @@ const aiT=$('#ait');let aiCh=null,aiPos=0,AIB=0;
 let aiTgt=null;
 const aiTgtM=()=>DB.maps.find(x=>x.id===aiTgt)||null;
 function aiTgtHead(){const m=aiTgtM();$('#aimp').textContent='补充到：'+(m?nm(m):'选择导图')+' ▾'}
-function aiSetMode(m){aiMode=m;$('#aiw').dataset.m=m;['n','s','p','k','u'].forEach(x=>$('#ait'+x).classList.toggle('on',m===x));{const tp=pg==='t';['#aitn','#aits'].forEach(x=>$(x).style.display=tp?'':'none');['#aitp','#aitk','#aitu'].forEach(x=>$(x).style.display=tp?'none':'')}$('#aitg').style.display=m==='s'?'':'none';aiT.placeholder=m==='s'?'把要补充的提纲粘贴到这里…':m==='p'?'导入 Word，或粘贴提纲（每个段落一行）…':'把提纲粘贴到这里…';$('#aier').textContent='';aiHead();aiTgtHead();$('#kdinp').hidden=m==='u';$('#kdu').hidden=m!=='u';if(m==='u')kpUShow();else kpCnt()}
-$('#aitn').onclick=()=>aiSetMode('n');$('#aits').onclick=()=>aiSetMode('s');$('#aitp').onclick=()=>aiSetMode('p');$('#aitk').onclick=()=>aiSetMode('k');$('#aitu').onclick=()=>aiSetMode('u');
+function aiSetMode(m){aiMode=m;$('#aiw').dataset.m=m;$('#aiw h3').textContent=m==='p'?'定位':m==='q'?'询问':'✨ AI 导图';['n','s','k','u'].forEach(x=>$('#ait'+x).classList.toggle('on',m===x));{const tp=pg==='t';['#aitn','#aits'].forEach(x=>$(x).style.display=tp?'':'none');['#aitk','#aitu'].forEach(x=>$(x).style.display=tp?'none':'')}$('#aitg').style.display=m==='s'?'':'none';aiT.placeholder=m==='s'?'把要补充的提纲粘贴到这里…':m==='p'?'导入 Word，或粘贴提纲（每个段落一行）…':'把提纲粘贴到这里…';$('#aier').textContent='';aiHead();aiTgtHead();$('#kdinp').hidden=m==='u';$('#kdu').hidden=m!=='u';if(m==='u')kpUShow();else kpCnt()}
+$('#aitn').onclick=()=>aiSetMode('n');$('#aits').onclick=()=>aiSetMode('s');$('#locgo').onclick=()=>{$('#aiw').hidden=true;posGo()};$('#aitk').onclick=()=>aiSetMode('k');$('#aitu').onclick=()=>aiSetMode('u');
 let aiFc=new Set();
 function aiPickRender(){const box=$('#aiml');box.replaceChildren();const fo=id=>{const f=(DB.folders||[]).find(x=>x.id===id);return f?f.name:''};
  const mkb=m=>{const b=aiEl('button');b.append(aiEl('span','',(m.id===aiTgt?'✓ ':'')+nm(m)));if(m.id===DB.cur){const t=['当前导图',m.f?fo(m.f):''].filter(Boolean).join(' · ');b.append(aiEl('small','',t))}b.onclick=()=>{aiTgt=m.id;aiTgtHead();$('#aimk').hidden=true};return b};
@@ -1050,7 +1051,7 @@ function posBuild(out,P,mid){out=String(out).replace(/<think>[\s\S]*?<\/think>/g
  return{root:rt,n:ns.length,bad:ns.filter(x=>x.w).length}}
 const OL=['','#fde0e0','#ffe8c7','#dcf2e0','#eadcf7','#ffe94d'];let opPen=null,opFs=+localStorage.getItem('mmofs')||18;
 const opMsg=t=>{$('#ost').textContent=t||''},oc=()=>DB.outs.find(x=>x.id===DB.oc)||DB.outs[0]||null,omap=O=>O&&DB.maps.find(x=>x.id===O.mid);
-function aiOpen(ask){const t=pg==='t';if(t&&(aiMode==='p'||aiMode==='k'||aiMode==='q'||aiMode==='u'))aiMode='n';if(!t&&aiMode!=='p'&&aiMode!=='k'&&aiMode!=='u'&&ask!==true)aiMode='k';$('#aiw').classList.toggle('cfg',!t);aiTgt=DB.cur;aiSetMode(aiMode);$('#aiw').hidden=false}
+function aiOpen(ask){const t=pg==='t';if(t&&(aiMode==='p'||aiMode==='k'||aiMode==='q'||aiMode==='u'))aiMode='n';if(!t&&aiMode!=='k'&&aiMode!=='u'&&ask!==true)aiMode='k';$('#aiw').classList.toggle('cfg',!t);aiTgt=DB.cur;aiSetMode(aiMode);$('#aiw').hidden=false}
 function opShow(on){pg=on?'m':'t';$('#op').hidden=!on;if(on){sel=null;opRender()}}
 $('#omp').onclick=()=>opShow(true);$('#otr').onclick=()=>{odOpen(false);opShow(false)};
 function odOpen(on){$('#od').classList.toggle('on',on);$('#oscrim').classList.toggle('on',on)}
@@ -1161,14 +1162,15 @@ $('#pvb').addEventListener('wheel',e=>{if(!(e.ctrlKey||e.metaKey))return;e.preve
  b.addEventListener('touchmove',e=>{if(e.touches.length!==2||!d0)return;if(e.cancelable)e.preventDefault();const r=b.getBoundingClientRect(),t=e.touches;pvApply(k0*ds(t)/d0,(t[0].clientX+t[1].clientX)/2-r.left,(t[0].clientY+t[1].clientY)/2-r.top)},{passive:false});
  b.addEventListener('touchend',e=>{if(e.touches.length<2)d0=0})})();
 $('#pve').onclick=()=>{const M=omap(oc());$('#pv').hidden=true;if(M){switchTo(M.id,true);opShow(false);toast('已在导图页打开')}};
-const OA={imp(){$('#opf').click()},loc:posGo,map:pvOpen,undo:opUndo,
+const OA={imp(){$('#opf').click()},loc(){if(aiAb)posGo();else{aiMode='p';aiOpen(true)}},hd(){ohd=!ohd;try{localStorage.setItem('mmohd',ohd?'1':'')}catch(e){}$('#opv').classList.toggle('noh',ohd);obarLabels()},map:pvOpen,undo:opUndo,
  pen(){opPen=opPen===null?1:null;opPal();obarLabels()},
  fm(){opFs=Math.max(12,opFs-1);try{localStorage.setItem('mmofs',opFs)}catch(e){}opRender()},fp(){opFs=Math.min(32,opFs+1);try{localStorage.setItem('mmofs',opFs)}catch(e){}opRender()}};
 /* v4.6.1：提纲页工具栏自定义（同导图页，勾选显示/调顺序）；编辑模式；表格渲染 */
-const OREG=[['imp','导入'],['loc','定位'],['ck','分块'],['map','导图'],['pen','上色'],['undo','撤回'],['edit','编辑'],['ask','询问','选中文字后询问模型'],['fm','A−','字号减小'],['fp','A+','字号增大'],['cfg','自定义']].map(x=>({a:x[0],l:x[1],n:x[2]||x[1]}));
+const OREG=[['imp','导入'],['loc','定位'],['ck','分块'],['map','导图'],['hd','隐藏标题','显示/隐藏定位标题'],['pen','上色'],['undo','撤回'],['edit','编辑'],['ask','询问','选中文字后询问模型'],['fm','A−','字号减小'],['fp','A+','字号增大'],['cfg','自定义']].map(x=>({a:x[0],l:x[1],n:x[2]||x[1]}));
+let ohd=false;try{ohd=!!localStorage.getItem('mmohd')}catch(e){}$('#opv').classList.toggle('noh',ohd);
 let OBC=[];try{OBC=JSON.parse(localStorage.getItem('mmobar'))||[]}catch(e){}
 function onormBC(){const seen=new Set();OBC=OBC.filter(x=>OREG.some(r=>r.a===x.a)&&!seen.has(x.a)&&seen.add(x.a));OREG.forEach(r=>{if(!seen.has(r.a)){const it={a:r.a,s:1},ci=OBC.findIndex(x=>x.a==='cfg');ci>=0?OBC.splice(ci,0,it):OBC.push(it)}});OBC.forEach(x=>{if(x.a==='cfg')x.s=1})}
-function obarLabels(){const p=$('[data-o=pen]'),e=$('[data-o=edit]');if(p)p.textContent=opPen===null?'上色':'退出上色';if(e)e.textContent=opEd?'完成编辑':'编辑'}
+function obarLabels(){const h=$('[data-o=hd]');if(h)h.textContent=ohd?'显示标题':'隐藏标题';const p=$('[data-o=pen]'),e=$('[data-o=edit]');if(p)p.textContent=opPen===null?'上色':'退出上色';if(e)e.textContent=opEd?'完成编辑':'编辑'}
 function obuildBar(){$('#opb').replaceChildren(...OBC.filter(x=>x.s).map(x=>{const r=OREG.find(r=>r.a===x.a),b=aiEl('button','',r.l);b.dataset.o=x.a;return b}));obarLabels()}
 function osaveBC(){try{localStorage.setItem('mmobar',JSON.stringify(OBC))}catch(e){}obuildBar()}
 onormBC();obuildBar();
