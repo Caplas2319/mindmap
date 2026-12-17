@@ -253,6 +253,17 @@ body.lock #fs{pointer-events:none;opacity:.5}
 #aqt{height:90px;resize:none;font-size:16px}
 #aqe{font-size:14px;color:#b3261e;word-break:break-all}#aqe:empty{display:none}
 #aqa{white-space:pre-wrap;font-size:16px;line-height:1.6;max-height:36vh;overflow:auto;border:1px solid #0003;border-radius:8px;padding:8px;-webkit-user-select:text;user-select:text}#aqa[hidden]{display:none}
+
+#sw{right:104px;display:flex;align-items:center;gap:6px}
+#sw input{flex:1;min-width:0;width:auto;height:40px;box-sizing:border-box;font-size:16px;background:#fff;border:1.5px solid var(--ink);border-radius:10px;padding:6px 10px}
+#qc{position:static;right:auto;top:auto;height:auto;padding:0;font-size:14px;opacity:.7;white-space:nowrap}
+#sw button{width:36px;height:40px;font:inherit;font-size:14px;padding:0;color:var(--ink);background:#fffdf3;border:1.5px solid var(--ink);border-radius:10px}
+@media(max-width:520px){#sw button{display:none}}
+.wm{cursor:pointer;color:#d97706;padding:0 6px;font-weight:normal}
+#wtip{position:fixed;z-index:60;max-width:min(320px,80vw);background:var(--ink);color:#fff;padding:8px 12px;border-radius:8px;font-size:14px;line-height:1.5;font-weight:normal}
+#wtip[hidden]{display:none}
+.tb.nw td{white-space:nowrap}.tbw{margin:4px 0}.tbc{display:flex;gap:6px;justify-content:flex-end;margin-bottom:2px}
+.tbc button{font:inherit;font-size:13px;padding:1px 8px;color:var(--ink);background:#fffdf3;border:1px solid var(--ink);border-radius:6px;opacity:.8}
 </style></head><body>
 <div id="stage"><div id="world"></div></div>
 <div id="tl"><button id="menu" aria-label="历史导图"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><button id="new" aria-label="新建导图">＋</button><button id="ai" aria-label="AI 提纲转导图">✨</button><button id="omp" aria-label="提纲页">🌲</button></div>
@@ -271,7 +282,7 @@ body.lock #fs{pointer-events:none;opacity:.5}
 <div id="sheet"><div id="stt"></div><button id="mvb">移动到文件夹</button><button id="rn">重命名</button><button id="rm">删除</button></div>
 <div id="mvp" hidden><div><h3>移动到文件夹</h3><div id="mvl"></div><button id="mvc">取消</button></div></div>
 <div id="bar"></div>
-<div id="sw"><input id="q" type="text" enterkeyhint="search" placeholder="搜索" autocomplete="off"><span id="qc"></span><b id="qx">×</b></div>
+<div id="sw"><input id="q" type="search" enterkeyhint="search" placeholder="搜索" autocomplete="off" spellcheck="false"><span id="qc"></span><button id="qu" aria-label="上一个">▲</button><button id="qd" aria-label="下一个">▼</button></div>
 <div id="pal" hidden></div>
 <div id="cfg" hidden><div><h3>自定义工具栏</h3><div id="cl"></div><div class="r"><button id="cfgreset">恢复默认</button><button id="cfgdone">完成</button></div></div></div>
 <div id="dlg" hidden><div><textarea></textarea><div class="r" id="bt"><div id="fmt"><button id="fsup">上标</button><button id="fsub">下标</button><button id="fnor">还原</button></div><div class="rr"><button id="no">取消</button><button id="ok">确定</button></div></div></div></div>
@@ -529,16 +540,16 @@ const endLd=e=>{if(!ld)return;const d=ld;ld=null;d.el.style.opacity='';clrD();
  listRender()};
 L.addEventListener('pointerup',endLd);L.addEventListener('pointercancel',endLd);
 /* 搜索 */
-function qui(){const v=$('#q').value;$('#qc').textContent=v.trim()?(hits.length?(hi+1)+'/'+hits.length+' ›':'无'):'';$('#qx').style.display=v?'flex':'none'}
+function qui(){const v=$('#q').value;$('#qc').textContent=v.trim()?(hits.length?(hi+1)+'/'+hits.length:'无'):''}
 function center(id){const l=W.querySelector('.n[data-id="'+id+'"]>.lab');if(!l)return;const r=l.getBoundingClientRect(),s=S.getBoundingClientRect();V={...V,x:V.x+(s.left+s.width/2-(r.left+r.width/2)),y:V.y+(s.top+s.height/2-(r.top+r.height/2))};apply()}
 function doSearch(){const q=$('#q').value.trim().toLowerCase();hits=[];forced=new Set();hi=-1;nowId=null;
  if(q){const walk=(n,a)=>{if(((n.t||'')+'\n'+(n.note||'')).toLowerCase().includes(q)){hits.push(n.id);a.forEach(x=>forced.add(x.id))}n.k.forEach(c=>walk(c,a.concat(n)))};walk(root,[]);if(hits.length){hi=0;nowId=hits[0];sel=null}}
  hitSet=new Set(hits);render();if(nowId)center(nowId);qui()}
+function prevHit(){if(!hits.length)return;hi=(hi-1+hits.length)%hits.length;nowId=hits[hi];render();center(nowId);qui()}
 function nextHit(){if(!hits.length)return;hi=(hi+1)%hits.length;nowId=hits[hi];render();center(nowId);qui()}
 $('#q').addEventListener('input',doSearch);
-$('#q').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();nextHit()}});
-$('#qc').onclick=nextHit;
-$('#qx').onclick=()=>{$('#q').value='';doSearch()};
+$('#q').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.shiftKey?prevHit():nextHit()}});
+$('#qd').onclick=nextHit;$('#qu').onclick=prevHit;
 /* 标记 */
 const MC=[null,'#d33','#e08a00','#2e9e4f','#7a3fb5','#f2c200'],MN=['无','重点','易错','绿','紫'],PAL=$('#pal');
 MC.slice(0,5).forEach((c,i)=>{const b=document.createElement('button');b.title=MN[i];if(c)b.style.background=c;else b.textContent='×';
@@ -1098,13 +1109,16 @@ function opRender(){const v=$('#opv'),O=oc(),M=omap(O);if(opEd){const a=document
  const st={},pc={},w=(n,dp)=>n.k.forEach(c=>{if(c.src&&c.src.d===O.id){(st[c.src.s]=st[c.src.s]||[]).push({lv:dp,t:(c.src.k?'★ ':'')+ttl1(c),w:c.src.w,k:c.src.k});if(c.m&&!c.src.k)for(let i=c.src.s;i<=c.src.e;i++)pc[i]=c.m}w(c,dp+1)});if(M)w(M.root,1);
  const man=O.c||{},f=document.createDocumentFragment();
  let tb=null;
- O.p.forEach((x,i)=>{const k=i+1,ts=st[k]||[];if(ts.length)tb=null;ts.forEach(b=>{const e=aiEl('div','ob'+(b.k?' kk':''),b.t+(b.w?' ⚠':''));e.style.marginLeft=(b.lv-1)*14+'px';f.append(e)});
+ O.p.forEach((x,i)=>{const k=i+1,ts=st[k]||[];if(ts.length)tb=null;ts.forEach(b=>{const e=aiEl('div','ob'+(b.k?' kk':''),b.t);if(b.w){const m=aiEl('span','wm','⚠');m.dataset.w=b.w;e.append(m)}e.style.marginLeft=(b.lv-1)*14+'px';f.append(e)});
   const isT=!opEd&&opTR(O.p,i),e=aiEl(isT?'tr':'div','op');e.dataset.i=k;
   if(isT){const rr=(O.r||{})[k],td0=aiEl('td','tl'),cs=opCells(x);td0.append(aiEl('small','','P'+k));e.append(td0);cs.forEach(([a,b],j)=>{const td=aiEl('td','tc');td.append(...opSegR(x,rr,a,b));if(j<cs.length-1)td.append(aiEl('span','tsep',' | '));e.append(td)})}
   else if(opEd){const t=aiEl('span','ot',x);t.contentEditable='true';t.spellcheck=false;e.append(aiEl('small','','P'+k),t)}
   else e.append(aiEl('small','','P'+k),...opSeg(x,(O.r||{})[k]));
   const c=man[k]||pc[k];if(c)e.style.background=OL[c];
-  if(isT){if(!tb){tb=aiEl('table','tb');f.append(tb)}tb.append(e)}else{tb=null;f.append(e)}});
+  if(isT){if(!tb){const key=k,wrap=aiEl('div','tbw'),bar=aiEl('div','tbc'),tbl=aiEl('table','tb');tb=tbl;tbl.style.zoom=(O.tz||{})[key]||1;
+   const set=v=>{v=Math.max(.15,Math.min(2,v));tbl.style.zoom=v;O.tz=O.tz||{};if(Math.abs(v-1)<.01)delete O.tz[key];else O.tz[key]=+v.toFixed(3);save()},mk=(t,fn)=>{const x=aiEl('button','',t);x.onclick=fn;return x};
+   bar.append(mk('−',()=>set((+tbl.style.zoom||1)/1.2)),mk('＋',()=>set((+tbl.style.zoom||1)*1.2)),mk('适应',()=>{tbl.style.zoom=1;tbl.classList.add('nw');const w=wrap.clientWidth,n=tbl.scrollWidth;tbl.classList.remove('nw');set(n>w?w/n*.98:1)}),mk('1:1',()=>set(1)));
+   wrap.append(bar,tbl);f.append(wrap)}tb.append(e)}else{tb=null;f.append(e)}});
  const y=v.scrollTop;v.replaceChildren(f);v.scrollTop=y;oqMark(false);kpCnt()}
 const readLines=async f=>/\.docx$/i.test(f.name)?await docxBlocks(f,true):(await readTxt(f)).replace(/\r/g,'').split('\n').filter(x=>x.trim());
 function opPal(){const p=$('#opal');p.replaceChildren(...[1,2,3,4,5,0].map(i=>{const b=aiEl('button','',i?'':'×');if(i)b.style.background=MC[i];b.dataset.c=i;if(i===opPen)b.style.outline='3px solid var(--ink)';return b}));p.hidden=opPen===null}
@@ -1126,7 +1140,14 @@ $('#opv').onclick=e=>{if(opPen===null||opSelOn||Date.now()-opSelEnd<450)return;c
 function pvOpen(){const O=oc(),M=omap(O);if(!M||!cnt(M.root)){opMsg('还没有生成导图：先点「定位」');return}opMsg('');const w=$('#pvw');w.style.setProperty('--fs',FS+'px');w.style.setProperty('--gap',GP+'px');pvTg=new Set();pvM=M;w.replaceChildren(pvBuild(M));$('#pvt').textContent=nm(M);$('#pv').hidden=false;pvK=1;pvApply(1,0,0)}
 function pvBuild(M){pvOn=true;try{return build(M.root,null)}finally{pvOn=false}}
 $('#pvw').addEventListener('click',e=>{const d=e.target.closest('.dot'),n=d&&d.closest('.n');if(!n||!pvM)return;const id=n.dataset.id;pvTg.has(id)?pvTg.delete(id):pvTg.add(id);$('#pvw').replaceChildren(pvBuild(pvM));pvApply(pvK,0,0)});
-$('#pvx').onclick=()=>{$('#pv').hidden=true};
+$('#pvx').onclick=()=>{$('#pv').hidden=true}
+(()=>{const b=$('#pvb');let dn=null,mv=false;b.style.cursor='grab';
+ b.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;if(e.target===b&&(e.offsetX>=b.clientWidth||e.offsetY>=b.clientHeight))return;dn={x:e.clientX,y:e.clientY,l:b.scrollLeft,t:b.scrollTop};mv=false});
+ window.addEventListener('pointermove',e=>{if(!dn)return;const dx=e.clientX-dn.x,dy=e.clientY-dn.y;if(!mv&&Math.hypot(dx,dy)<4)return;mv=true;b.style.cursor='grabbing';b.scrollLeft=dn.l-dx;b.scrollTop=dn.t-dy;e.preventDefault()});
+ window.addEventListener('pointerup',()=>{if(!dn)return;dn=null;b.style.cursor='grab'});
+ b.addEventListener('selectstart',e=>{if(dn)e.preventDefault()});
+ b.addEventListener('click',e=>{if(mv){e.stopPropagation();e.preventDefault();mv=false}},true)})();
+;
 /* v4.5.3：预览缩放——按钮 − ＋ 适应；双指捏合；Ctrl/⌘ + 滚轮（触控板捏合）。用 transform 缩放，外层按缩放后尺寸撑开滚动区 */
 let pvK=1;
 function pvApply(k,cx,cy){const b=$('#pvb'),w=$('#pvw'),z=$('#pvz');k=Math.min(3,Math.max(.2,k));const px=(b.scrollLeft+cx)/pvK,py=(b.scrollTop+cy)/pvK;pvK=k;w.style.transform='scale('+k+')';z.style.width=w.offsetWidth*k+'px';z.style.height=w.offsetHeight*k+'px';b.scrollLeft=px*k-cx;b.scrollTop=py*k-cy}
@@ -1220,6 +1241,11 @@ function fsToggle(){const d=document,e=d.documentElement;
  try{const r=f.call(e);if(r&&r.catch)r.catch(()=>toast('全屏失败'))}catch(x){toast('全屏失败')}}
 $('#fs').onclick=fsToggle;$('#ofs').onclick=fsToggle;
 /* 重点：粘贴 → 模型对应节点 → 标记（子节点）/ 涂色 */
+
+const wtip=document.createElement('div');wtip.id='wtip';wtip.hidden=true;document.body.append(wtip);
+const WTX={2:'起点可能不准：模型给出的“起点段落开头的几个字”，在它指的那一段附近找不到，所以这个标题管辖的范围可能偏了。这只是提醒，不影响其他内容；需要的话请核对这一段，或重新定位。',1:'终点可能不准：模型说的终点段落，和按标题层级推算出来的终点对不上，程序采用了推算的结果。这只是提醒，需要的话请核对这个标题的范围。'};
+$('#opv').addEventListener('click',e=>{const m=e.target.closest('.wm');if(!m)return;const r=m.getBoundingClientRect();wtip.textContent=WTX[m.dataset.w]||WTX[1];wtip.hidden=false;wtip.style.left=Math.max(8,Math.min(innerWidth-wtip.offsetWidth-8,r.left-20))+'px';wtip.style.top=Math.min(innerHeight-wtip.offsetHeight-8,r.bottom+6)+'px';e.stopPropagation()});
+document.addEventListener('pointerdown',e=>{if(!wtip.hidden&&!e.target.closest('.wm'))wtip.hidden=true},true);
 /* v4.6.2：询问（选中文字 → 复用 AI 窗口）；重点并入 AI 窗口，未命中按提纲保存 */
 let opRng=null,opRngT=0,aqSel=null,aqRun=false;
 document.addEventListener('selectionchange',()=>{const s=getSelection();if(s&&!s.isCollapsed&&s.rangeCount&&$('#opv').contains(s.anchorNode)){opRng=s.getRangeAt(0).cloneRange();opRngT=Date.now()}});
